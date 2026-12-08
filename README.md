@@ -2,7 +2,7 @@
 
 Skills with data: shared, versioned practices that any Claude agent on any project can load before app or website work. Every rule carries measured evidence, a gate that proves it was followed, the conditions it was measured under, and a date after which it is no longer served as fact.
 
-Status: v0.6.0, a private GitHub repository installed as a Claude Code plugin. See "Pending".
+Status: v0.7.0, a private GitHub repository installed as a Claude Code plugin. See "Pending".
 
 ## What is inside
 
@@ -47,17 +47,17 @@ claude plugin validate .                        # manifest check (passes; one wa
 python3 tools/lint-playbooks.py --no-claude     # same lint without calling `claude plugin details`
 ```
 
-## Token budget (measured 2026-10-08, v0.6.0)
+## Token budget (measured 2026-12-09, v0.7.0)
 
 Skill descriptions load into every session, so they are the most expensive bytes.
 
-| Measure | Skill listing (12 skills) | SKILL.md body, each |
+| Measure | Skill listing (13 skills) | SKILL.md body, each |
 |---|---|---|
-| rendered listing lines `- agent-playbooks:<name>: <desc>`, chars / 2.8 (the lint) | 1,953 chars, ~698 projected (v0.5.0: 1,924 chars, ~688) | — |
-| `claude --plugin-dir . plugin details agent-playbooks` | ~476 always-on (v0.5.0: ~469; R35 on the drift against v0.2.1's ~614) | ~960–1.5k on invoke |
+| rendered listing lines `- agent-playbooks:<name>: <desc>`, chars / 2.8 (the lint) | 2,127 chars, ~760 projected (v0.6.0: 1,953 chars, ~698) | — |
+| `claude --plugin-dir . plugin details agent-playbooks` | ~519 always-on (v0.6.0: ~476; R35 on the drift against v0.2.1's ~614) | ~960–1.5k on invoke |
 | chars / 4 of the descriptions alone (old estimate, printed for comparison) | ~381 (v0.5.0: ~374) | 1,256–1,498 (v0.5.0: 1,077–1,499) |
 
-The lint fails above 60 words per description, 700 projected tokens for the listing (estimate or `claude plugin details`, R20), or 1,500 tokens (chars/4) per body.
+The lint fails above 60 words per description, 760 projected tokens for the listing (estimate or `claude plugin details`, R20), or 1,500 tokens (chars/4) per body.
 
 ## Skill listing: why descriptions can vanish (2026-10-07)
 
@@ -80,12 +80,12 @@ This cannot be proven in advance. Whether a rule helps or hinders a future model
 
 ## Pending
 
-- The first eval run (designed and stubbed; never run). 16 cases; ev11 and ev12 were added in v0.2.0, ev13 and ev14 in v0.3.0, ev15 and ev16 in v0.5.0.
+- The first eval run (designed and stubbed; never run). 19 cases; ev11 and ev12 were added in v0.2.0, ev13 and ev14 in v0.3.0, ev15 and ev16 in v0.5.0, ev17 and ev18 in v0.6.0, ev19 in v0.7.0.
 - The `fg-wait-guard` hook ([tools/hooks](tools/hooks/README.md)) is an approved experiment, registered by the owner 2026-10-07 11:45; it is not a rule.
 - TOOL-008 is re-measured with a harness-audit run on 2026-11-06 (its expiry forces the look), from transcripts: the hook logs decisions, not outcomes.
 - The `fg-wait-guard` judgement: `harness-audit --judge-fg-wait` on 2026-11-06 against the frozen baseline.
 - ANDR-002's time saving is unproven on a loaded host; the bytes carry the rule.
-- The lint projects ~698 always-on tokens (1,953 of the 1,960 chars the budget allows) and Claude Code ~476; the budget is 700 projected (R20). 7 chars of headroom: the next trigger or skill needs a trim or an owner decision on the budget (R47, R58). In crowded sessions descriptions may still be hidden (see "Skill listing").
+- The lint projects ~760 always-on tokens (2,127 of the 2,128 chars the budget allows); the owner raised the budget to 760 projected for `web-security` (R62). One char of headroom: the next trigger or skill needs a trim or another owner decision. In crowded sessions descriptions may still be hidden (see "Skill listing").
 - PORT-003's deep-reach floor and re-introduced-defect check are INFERRED until LOMN M1a-4 Task 1 records its fuzz results (R30).
 
 ## Candidates not trialled

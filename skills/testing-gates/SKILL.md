@@ -19,10 +19,10 @@ A gate that cannot fail proves nothing. Each rule below says what must be true b
 ### TEST-002 · A zero or a pass needs a positive control and primary data
 - **Rule:** Fire every detector on a known-true case in the same build, and recompute gates from primary data.
 - **Kind:** invariant — why: a blind instrument reads zero and a self-reported flag reads pass.
-- **Evidence:** arrows-game 2026-09-19: "0/10 survive" grepped a dev-only log in a release build; geoguesser 2026-09-16: a gate trusted a `reconciled` flag and passed n=240 against 18,432 → [teeth](evidence/teeth.md)
+- **Evidence:** arrows-game 2026-09-19: "0/10 survive" grepped a dev-only log in a release build; geoguesser 2026-09-16: a gate trusted a `reconciled` flag and passed n=240 against 18,432; gold-pdf-bot 2026-10-16: look-ahead entries scored 62-83 %, 50-53 % at confirmation → [teeth](evidence/teeth.md)
 - **Confidence:** VERIFIED
-- **Gate:** each zero count is printed beside its positive-control count (> 0); the gate reads raw rows, not report flags
-- **Valid while:** any detector · last_validated: 2026-10-04
+- **Gate:** each zero count is printed beside its positive-control count (> 0); the gate reads raw rows, not report flags; a backtest scores at the event's own confirmation, over candidates knowable then, beside an every-candle control
+- **Valid while:** any detector or backtest · last_validated: 2026-10-16
 - **Source:** TEST-002
 
 ### TEST-003 · A performance shift beats the null and replicates

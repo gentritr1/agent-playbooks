@@ -8,11 +8,11 @@ description: Before Vercel deploys or env changes, vercel.json headers or rewrit
 Vercel bills bandwidth, edge requests (a CDN HIT still counts), function invocations and duration, and image transformations; only a request the browser never makes is free. We have measured request counts, headers and latency on our sites, but no billing data: cost claims below are inferred.
 
 ### VERC-001 · Hashed assets are immutable; HTML revalidates
-- **Rule:** Serve content-hashed files with `public, max-age=31536000, immutable`, never change a file's bytes under the same name, and serve HTML with `max-age=0, must-revalidate`.
+- **Rule:** Serve content-hashed files with `public, max-age=31536000, immutable`, never change a file's bytes under the same name, and serve HTML with `max-age=0, must-revalidate`; to let the edge answer HTML, add `Vercel-CDN-Cache-Control: max-age=31536000` (stripped before the browser, purged by a deploy), and `stale-while-revalidate` where staleness is tolerable.
 - **Kind:** invariant — why: the wrong pairing either re-requests every asset on every visit or serves stale bytes for a year.
 - **Evidence:** morse-code-trainer 2026-08-23: reload went from 27 requests to 1, `x-vercel-cache: HIT`, HTML 304; wordle: screenshot files changed bytes under an immutable rule → [headers](evidence/headers.md)
-- **Confidence:** VERIFIED
-- **Gate:** `curl -sI` on one URL per asset class shows those headers; a changed asset has a new filename
+- **Confidence:** VERIFIED — the CDN-layer clause is INFERRED: from Vercel's header docs, never measured here
+- **Gate:** `curl -sI` on one URL per asset class shows those headers; a changed asset has a new filename; with the CDN layer, a repeat HTML request shows `x-vercel-cache: HIT` and no `Vercel-CDN-Cache-Control` header
 - **Valid while:** `ctx:vercel` · last_validated: 2026-08-23
 - **Source:** VERC-001
 
