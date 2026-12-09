@@ -12,6 +12,25 @@
 - geoguesser-app: ten wiring sites called "unreachable"; a 20-line source-scan test killed all ten.
 - battleship: "A criterion that passes on the pre-fix tree proves nothing."
 
+## Plan-written tests (tondo crew-retention, 2026-10-10)
+The plan gave each task its tests verbatim; implementers ran mutants against them before adding any of their own. Counts are the mutant rows in each report.
+
+| Task | Mutants run on the plan's tests | Survived | What the survivors exposed | After the added tests |
+|---|---|---|---|---|
+| T2 (reviewer's run) | 2 | 1 | `Math.ceil(elapsed)` slack is always ≥ 1, so a connect burst of 65 passed | fix round: 8 rows (M1–M7), all caught |
+| T3 | 4 | 2 | classify precedence; `run()` state checked only through `publicStatus()` | both caught; fix round 13 of 13 caught |
+| T4 | 7 | 2 | member sort order; uppercase hex accepted as a device secret | both caught; fix round 8 of 8 |
+| T5 | 12 | 7 | record built after the await, device never reaching the store through `index.js`, read budget unspent, `/health` querying the database | all caught after targeted tests, one of them a new over-the-wire test; fix round 8 of 8 |
+| T6 | 9 | 2 | bad writes hidden because reads repair them | both caught by one raw-storage test |
+
+- T3–T6: 13 of 32 mutants survived the plan's own tests; T2 adds 1 of 2. Every survivor was caught once a targeted test or assertion was added.
+- A plan test was also wrong, not only weak (T4): it counted a name across the whole shared database, where sibling fixtures legitimately create the same name, so a correct implementation failed 8 passed / 1 failed until the count was scoped to the crew under test. One firing; kept here, not a rule.
+- The red run is not the proof (T2): the plan predicted the pre-fix failure "11th after reconnect: No table has that code."; it failed at "attempt 6: Too many wrong table codes", because an older per-socket cap of 5 tripped before the reconnect. The mutant that re-keyed the budget per socket failed at the predicted line, and that is what showed the test guards the hole.
+
+## Non-vacuous gates (tondo crew-retention, 2026-10-10)
+- T7 `crew-save-fits` (a 2 × 122-size layout sweep): with no visible sibling to measure against, the picker row's minimum clearance stayed `Infinity` and passed. The fix makes the probe `valid:false` unless the comparison set is non-empty and the button it guards has a box, and adds an `elementFromPoint` occlusion check at the scroll end. Sabotage, each with `styles.css` restored and `cmp`-identical: hiding New pie made the button row `INVALID` at 122 of 122 sizes (the picker row, with no sibling left, was invalid too); an invisible sheet over the scoreboard (every older assertion still held) gave "covered by #scoreboard" at 122 of 122. Green run prints `valid=122/122`.
+- T8 `crew-card-fits`: the realistic fixture's names were too short to overflow, so a `white-space: nowrap` sabotage passed against it; a worst-case fixture (24-char crew name, 14-char member names) failed it at slack −184 px, 32 of 32 sizes.
+
 ## Positive controls and primary data
 - arrows-game W6-07 (2026-09-19): "0/10 crash records survive" came from grepping a log sink registered only under `__DEV__` in a release build; the logcats held 0 `[telemetry]` lines of any kind.
 - HALLOWEEN-01: R8 renames helper classes, so a dex string search sees only the manifest-kept class; a zero for the others is blind, not proof.

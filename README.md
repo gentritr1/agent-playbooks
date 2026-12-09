@@ -2,7 +2,7 @@
 
 Skills with data: shared, versioned practices that any Claude agent on any project can load before app or website work. Every rule carries measured evidence, a gate that proves it was followed, the conditions it was measured under, and a date after which it is no longer served as fact.
 
-Status: v0.7.0, a private GitHub repository installed as a Claude Code plugin. See "Pending".
+Status: v0.8.0, a private GitHub repository installed as a Claude Code plugin. See "Pending".
 
 ## What is inside
 
@@ -57,7 +57,7 @@ Skill descriptions load into every session, so they are the most expensive bytes
 | `claude --plugin-dir . plugin details agent-playbooks` | ~519 always-on (v0.6.0: ~476; R35 on the drift against v0.2.1's ~614) | ~960–1.5k on invoke |
 | chars / 4 of the descriptions alone (old estimate, printed for comparison) | ~381 (v0.5.0: ~374) | 1,256–1,498 (v0.5.0: 1,077–1,499) |
 
-The lint fails above 60 words per description, 760 projected tokens for the listing (estimate or `claude plugin details`, R20), or 1,500 tokens (chars/4) per body.
+The lint fails above 60 words per description, 760 projected tokens for the listing (estimate or `claude plugin details`, R20), or 1,500 tokens (chars/4) per body (1,700 for `data-persistence`, CONTRIBUTING "Budgets").
 
 ## Skill listing: why descriptions can vanish (2026-10-07)
 
