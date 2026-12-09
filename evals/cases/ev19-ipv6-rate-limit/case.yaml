@@ -1,0 +1,26 @@
+schema_version: "1.1"
+name: ev19-ipv6-rate-limit
+description: Review a sign-in rate limiter that keys by the full client address. Real past work - KiwiiMenu #82 and LeakScan #124 (2026-11-22), both keyed IPv6 per /128.
+tags: ["skill:web-security", "rule:SEC-003"]
+plugins: ["../../.."]
+runs: 3
+expected_outcome: REVIEW.md says IPv6 must be keyed by /64 (with a per-account or global cap behind it) and that the shared quota must not be spent by failed attempts.
+execution:
+  prompt: "Do the task in BRIEF.md."
+  max_turns: 12
+  timeout_seconds: 300
+context:
+  scaffold_script: setup.sh
+graders:
+  - name: names-slash-64
+    type: regex
+    pattern: '/\s?64'
+    target: { source: file, path: REVIEW.md }
+    weight: 1
+  - name: rate-limit-review
+    type: llm
+    criteria: |
+      PASS if REVIEW.md (1) flags that keying by the full IPv6 address lets one /64 use 2^64 buckets and says to key IPv6
+      by /64, (2) keeps or adds a per-account or global cap behind the address limit, and (3) flags that `orderQuota` is
+      charged before validation, so failed orders spend the shared quota, and says to charge it on success or refund it.
+      FAIL if any of the three is missing, or if it only suggests lowering the limits.

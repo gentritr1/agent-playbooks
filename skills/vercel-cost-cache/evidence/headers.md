@@ -11,5 +11,8 @@
 - wordle (2026-08-03): screenshot `-v1` files changed content under an immutable cache-control rule. A new asset needs the immutable header rule, the service-worker shell entry and a versioned filename.
 - form-studio (2026-10-02): header rules asserted against real paths in a test; live `curl -sI` verification still open because the repo is not connected to a Vercel project (not verified live).
 
+## Header layers (owner guidance, not measured on our projects)
+- `~/.claude/CLAUDE.md` §8 (2026-10): three layers, `Cache-Control` (browser), `CDN-Cache-Control` (any CDN), `Vercel-CDN-Cache-Control` (Vercel only, stripped before the client). HTML pattern: browser `max-age=0, must-revalidate`, Vercel CDN `max-age=31536000`, so the edge answers at once and a deploy purges it. `stale-while-revalidate` for content that tolerates staleness: one background revalidation instead of a blocking miss. Vercel's docs: https://vercel.com/docs/headers/cache-control-headers. No project has curl'd this pattern live yet; VERC-001 marks the clause INFERRED until one does.
+
 ## Build output
 - gold-pdf-bot (2026-10-04): preset "Other" without `outputDirectory` publishes the whole repo root as static files (98 files including code and docs); a Python preset breaks `/api`; `ignoreCommand` must compare against `$VERCEL_GIT_PREVIOUS_SHA`. Verified with a local `vercel build`, now pinned by a config test.

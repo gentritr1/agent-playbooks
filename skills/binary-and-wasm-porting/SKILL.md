@@ -10,10 +10,10 @@ From the LOMN web port (2026-10-07): C++17, native arm64 and wasm32 WebGPU, play
 ### PORT-001 · An oracle proves correctness only where it re-derives
 - **Rule:** Derive an oracle's constants and modelled behaviour from the binary, docs or spec, never the implementation; agreement proves consistency only; a mismatch is a defect until traced through every use.
 - **Kind:** invariant — why: whatever the oracle transcribes fails together with the implementation.
-- **Evidence:** FourCC ids byte-swapped on both sides (9/123 areas); a `cond ? int32_t : uint32_t` decay accepted as "the same 32-bit pattern" (65 real arguments off by 2³²); a native modelled identically wrong while the sweep was 123/123 (29 areas) → [oracles](evidence/oracles.md)
+- **Evidence:** FourCC ids byte-swapped on both sides (9/123 areas); a `cond ? int32_t : uint32_t` decay accepted as "the same 32-bit pattern" (65 real arguments off by 2³²); a native modelled identically wrong while the sweep was 123/123 (29 areas); decomp bounds hid a third catch block → [oracles](evidence/oracles.md)
 - **Confidence:** VERIFIED — each firing reproduced by a reviewer; the third one's in-game effect is UNVERIFIED
-- **Gate:** each oracle constant and branch cites binary, docs or spec; a full-corpus run per milestone; the review counts real call sites per branch and compares all entries
-- **Valid while:** any oracle or cross-implementation check · last_validated: 2026-10-07
+- **Gate:** each oracle constant and branch cites binary, docs or spec; a full-corpus run per milestone; the review counts real call sites per branch and compares all entries; call and catch censuses take function extents from the binary (`ret`, `.exc`), not decomp size
+- **Valid while:** any oracle or cross-implementation check · last_validated: 2026-10-09
 - **Source:** PORT-001
 
 ### PORT-002 · Parser caps come from measured maxima; a rejection leaves no partial state

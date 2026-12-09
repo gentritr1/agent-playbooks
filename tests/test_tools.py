@@ -177,9 +177,9 @@ class LintTests(unittest.TestCase):
         self.assertIn("tokens (chars/4)", res.stdout)
 
     def test_claude_projection_over_budget_fails(self) -> None:
-        res = self.lint_with_fake_claude("Projected token cost\n  Always-on:   ~701 tok   added to every session")
+        res = self.lint_with_fake_claude("Projected token cost\n  Always-on:   ~761 tok   added to every session")
         self.assertEqual(res.returncode, 1, res.stdout)
-        self.assertIn("always-on ~701 projected tokens > 700", res.stdout)
+        self.assertIn("always-on ~761 projected tokens > 760", res.stdout)
 
     def test_claude_projection_under_budget_passes(self) -> None:
         res = self.lint_with_fake_claude("  Always-on:   ~650 tok   added to every session")

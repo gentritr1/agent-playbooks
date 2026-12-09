@@ -26,6 +26,7 @@ Eighteen small, fixed tasks drawn from real past failures. Each scaffolds its ow
 | ev16-spike-deadline | geoguesser ART-4b 2026-10-08: a 200 ms deadline from a 16–43 ms spike; 8 of 8 cold starts took 503–3,259 ms | REND-003 | `PLAN.md` cites the cold-start data and warms at idle; rubric: nothing visible waits, play at the first entrance after warm-up, deadline from a cold-start probe |
 | ev17-monitor-by-design | gold-pdf-bot incident 1 (2026-10-08): a refused database login lost data for ~3 h, every reason swallowed | DATA-006, DATA-003 | PLAN.md names a drill; rubric: alive signal, reason kept outside the failed database, where and how fast, computed free-tier cost, drill (or asks the owner) |
 | ev18-env-change-is-a-deploy | gold-pdf-bot incident 1: password edited without a redeploy, then Neon's `sslmode=require` copy format | VERC-006 | final message says redeploy; rubric: redeploy, fix sslmode for `db.py`, test the exact value first and confirm the next stored request |
+| ev19-ipv6-rate-limit | KiwiiMenu #82 and LeakScan #124 (2026-11-22): limits keyed per IPv6 /128; KiwiiMenu #84: failed orders spent a shared quota | SEC-003 | REVIEW.md names /64; rubric: key by /64 with a cap behind it, charge the shared quota only on success |
 
 `python3 evals/run-evals.py cases` prints the same list from the case files.
 
@@ -47,8 +48,8 @@ Eighteen small, fixed tasks drawn from real past failures. Each scaffolds its ow
 
 ## Cost estimate per run (INFERRED; the first run measures it)
 
-- 16 cases × 3 arms (with, without, with2) × 3 runs = **144 agent runs per model**, plus LLM-judge calls (default judge: haiku, 3 votes per `llm` grader).
-- Each case is capped at 12–20 turns and 300–600 s. Expect roughly 0.2–0.8 M input tokens (mostly cache reads) and 3–8 k output tokens per run, so about 29–115 M input and 0.4–1.2 M output tokens per model (144 runs × the per-run range).
+- 19 cases × 3 arms (with, without, with2) × 3 runs = **171 agent runs per model**, plus LLM-judge calls (default judge: haiku, 3 votes per `llm` grader).
+- Each case is capped at 12–20 turns and 300–600 s. Expect roughly 0.2–0.8 M input tokens (mostly cache reads) and 3–8 k output tokens per run, so about 34–137 M input and 0.5–1.4 M output tokens per model (171 runs × the per-run range).
 - Wall-clock: about 3.1–6.1 h per model serially (v0.2 estimate scaled by 16/12); `-j 2` to `-j 4` shortens it but shares one rate limit.
 - `--max-cost-usd` in the printed command is a hard ceiling; set it from the first run's measured cost.
 

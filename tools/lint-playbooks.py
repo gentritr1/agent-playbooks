@@ -13,7 +13,7 @@ Exit 1 (FAIL) on:
   evidence - an Evidence field without a link into evidence/; any dangling relative link; an
              evidence file with no `Source:` line;
   dates    - a malformed or future last_validated / expires;
-  budget   - a description over 60 words; the always-on skill listing over 700 PROJECTED tokens, i.e.
+  budget   - a description over 60 words; the always-on skill listing over 760 PROJECTED tokens, i.e.
              the rendered lines `- <plugin>:<name>: <desc>\n` at 2.8 chars/token and, when `claude` is on
              PATH, the always-on number `claude plugin details` prints; a SKILL.md body over 1,500 tokens
              (chars/4). chars/4 of the descriptions is still printed for comparison.
@@ -48,7 +48,7 @@ SECRET_PATTERNS = [
 ]
 MAX_RULES = 15
 MAX_DESC_WORDS = 60
-MAX_LISTING_TOKENS = 700  # projected; RULING R20 (600 was not reachable without dropping trigger words)
+MAX_LISTING_TOKENS = 760  # projected; RULINGS R20 (600 was not reachable without dropping trigger words), R62 (owner raised 700 → 760 for web-security)
 LISTING_CHARS_PER_TOKEN = 2.8
 MAX_BODY_TOKENS = 1500
 HEURISTIC_MAX_DAYS = 90

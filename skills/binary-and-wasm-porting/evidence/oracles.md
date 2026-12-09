@@ -1,6 +1,6 @@
 # Independent oracles: where they re-derive, and where they only agree
 
-**Source:** lomn-web `docs/knowledge/audits/2026-10-07-m1a3-osi-textures-parser-security.md` (defect 3, Lessons); lomn-web `docs/knowledge/web-porting-playbook.md` §8; lomn-web `.superpowers/sdd/2026-10-07-lomn-web-m1a3/progress.md` (Task 3 and Task 5 reviews, Task 8A); lomn-web `.superpowers/sdd/2026-10-07-lomn-web-m1a4/progress.md` (controller decomp check) and `task-4-review.md` (I-1, mutation tables); lomn-web project memory `lomn-toolchain-gotchas.md` (2026-10-07 entries).
+**Source:** lomn-web `docs/knowledge/audits/2026-10-07-m1a3-osi-textures-parser-security.md` (defect 3, Lessons); lomn-web `docs/knowledge/web-porting-playbook.md` §8; lomn-web `.superpowers/sdd/2026-10-07-lomn-web-m1a3/progress.md` (Task 3 and Task 5 reviews, Task 8A); lomn-web `.superpowers/sdd/2026-10-07-lomn-web-m1a4/progress.md` (controller decomp check) and `task-4-review.md` (I-1, mutation tables); lomn-web project memory `lomn-toolchain-gotchas.md` (2026-10-07 and 2026-10-08 entries); lomn-web-m2 `docs/osi/natives.md` ("Function extents", lines 429-431, 463), `docs/resume/m2a2-ledger.md` (lines 89, 92, 108), `docs/resume/controller-brief-template.md` line 29, commit `5e59f51` (2026-10-09).
 
 Project: LOMN web port, a C++17 port of a 2001 PC game to native + wasm32 WebGPU, checked against Python oracles written separately from the C++. All three firings are from 2026-10-07.
 
@@ -23,3 +23,10 @@ Project: LOMN web port, a C++17 port of a 2001 PC game to native + wasm32 WebGPU
 - Every constant the oracle cites was re-read from the exe's `.rdata` with the reviewer's own PE section mapper and matched.
 - Of 9 C++ shim mutations, 2 (the intensity knee 0.9 -> 1.0 and swapped `atan2` arguments) passed the synthetic-only oracle and were caught only by the real-data oracle, which needs the game files.
 - The camera is the one honest exception: a transliteration of the C++ (the spec defines no camera), disclosed as such.
+
+## Firing 4: a census bounded by the decompiler's size (M2a-2 Task 2a, 2026-10-09)
+- The decomp gave `GcAreaLoader::LoadArea` (0x4fedd0) a `size` of 7,431 bytes, ending at 0x500ad7. The function runs to `ret 0xc` at 0x500fe4; the next starts at 0x500ff0.
+- A census of exception-swallowing blocks used decomp bounds and missed a third one, LoadHives (call at 0x500c0b). A blind review (finding C-1) caught it; REQUEST CHANGES.
+- Fix (`5e59f51`): each instruction is owned by the preceding function start in the union of decomp and `.exc` starts, read from the objdump listing (EXECUTED). 358 functions have a direct `call` past their decomp `size`. The true-extent census gives 5 caught VM sites (3 LoadArea blocks + `_WinMain` + `SetUpScripting`).
+- Earlier sign (memory, 2026-10-08): a fixed disassembly window (start+0x200) overran handler 0x75 into 0x64 and put a false premise into a brief; decomp `size` was short for 0x18 and 0x1a too. The ledger records this as the second occurrence.
+- Same family as firings 1-3: the decompiler's reading is shared by every party that trusts it; the binary is the independent source.
