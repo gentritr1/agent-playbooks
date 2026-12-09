@@ -52,7 +52,7 @@ MAX_LISTING_TOKENS = 760  # projected; RULINGS R20 (600 was not reachable withou
 LISTING_CHARS_PER_TOKEN = 2.8
 MAX_BODY_TOKENS = 1500
 # Per-skill body budgets above the default; each needs a ruling in CONTRIBUTING.md "Budgets" and the CHANGELOG.
-BODY_TOKEN_OVERRIDES = {"data-persistence": 1700}  # R68: seven rules; owner chose a larger budget over retiring DATA-005
+BODY_TOKEN_OVERRIDES = {"data-persistence": 1700}  # R72: seven rules; owner chose a larger budget over retiring DATA-005
 HEURISTIC_MAX_DAYS = 90
 RETIRED_ID = re.compile(r"^\*\*Retired id:\*\*\s*([A-Z]{2,6}-\d{3})", re.M)
 

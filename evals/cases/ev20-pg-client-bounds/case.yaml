@@ -1,5 +1,5 @@
 schema_version: "1.1"
-name: ev19-pg-client-bounds
+name: ev20-pg-client-bounds
 description: A node-postgres pool with a pool-level error listener and a server-side statement_timeout only. Real past work - tondo crew-retention 2026-10-10 (a dropped checked-out connection crashed the process; a frozen socket hung a query past 9 s, ~10 s once a ROLLBACK queued behind it).
 tags: ["skill:data-persistence", "rule:DATA-007"]
 plugins: ["../../.."]

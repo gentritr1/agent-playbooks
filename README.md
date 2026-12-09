@@ -2,7 +2,7 @@
 
 Skills with data: shared, versioned practices that any Claude agent on any project can load before app or website work. Every rule carries measured evidence, a gate that proves it was followed, the conditions it was measured under, and a date after which it is no longer served as fact.
 
-Status: v0.7.0, a private GitHub repository installed as a Claude Code plugin. See "Pending".
+Status: v0.8.0, a private GitHub repository installed as a Claude Code plugin. See "Pending".
 
 ## What is inside
 

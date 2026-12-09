@@ -9,6 +9,7 @@
 - W5-02: a same-APK null reached p = 0.043 on one of 7 metrics; one flagged metric near p 0.03 is the instrument's false-positive level.
 - merge-kit: a JS p95 of 16.97 ms with zero dropped frames was reported as "gate failed at 40 bodies" when the real cliff was ~100; allow for jitter and resolution.
 - Tap forgiveness (2026-09-08): identical-APK exit phases swung 21.0 vs 36.1 ms, ~15 ms resolution; FINAL-FIX: the instrument resolved nothing below ~±25 ms at that n and load.
+- Stopping a series early flipped 15 of 87 verdicts (TEST-902, `retired/`), so TEST-003 runs each series to its planned n.
 
 ## Reconciliation
 - merge-kit: a UI-thread sampler reported 1229 samples of ~1800 expected, then 0, then 1, each with a plausible p95.

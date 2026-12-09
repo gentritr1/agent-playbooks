@@ -10,7 +10,7 @@ A gate that cannot fail proves nothing. Each rule below says what must be true b
 ### TEST-001 · New tests go red first and have teeth
 - **Rule:** Show each new test failing on the pre-fix tree, and a mutant of the guarded line failing it; plan-written tests too.
 - **Kind:** invariant — why: tests that pass on the broken tree, or catch no mutant, approve anything.
-- **Evidence:** arrows-game 2026-09-24: per-guard mutation table, every mutant caught; secret-dictator-v2: all seven mutants first "reported clean"; geoguesser: a 20-line test killed all ten "unreachable" mutants; tondo 2026-10-10: 14 of 34 mutants survived plan-written tests → [teeth](evidence/teeth.md)
+- **Evidence:** arrows-game 2026-09-24: per-guard table, all caught; secret-dictator-v2: all seven mutants first "reported clean"; tondo 2026-10-10: 14 of 34 mutants survived plan-written tests → [teeth](evidence/teeth.md)
 - **Confidence:** VERIFIED
 - **Gate:** the report lists the red run, each mutant with `caught > 0` at the guarded assertion, and a byte-identical restore
 - **Valid while:** any test runner · last_validated: 2026-10-10
@@ -19,7 +19,7 @@ A gate that cannot fail proves nothing. Each rule below says what must be true b
 ### TEST-002 · A zero or a pass needs a positive control and primary data
 - **Rule:** Fire every detector on a known-true case in the same build, and recompute gates from primary data.
 - **Kind:** invariant — why: a blind instrument reads zero and a self-reported flag reads pass.
-- **Evidence:** arrows-game 2026-09-19: "0/10 survive" grepped a dev-only log in a release build; geoguesser 2026-09-16: a gate trusted a `reconciled` flag and passed n=240 against 18,432; gold-pdf-bot 2026-10-16: look-ahead entries scored 62-83 %, 50-53 % at confirmation; tondo 2026-10-10: a layout gate passed on an empty set → [teeth](evidence/teeth.md)
+- **Evidence:** arrows-game 2026-09-19: "0/10 survive" grepped a dev-only log; geoguesser 2026-09-16: a `reconciled` flag passed n=240 of 18,432; gold-pdf-bot 2026-10-16: look-ahead 62-83 %, 50-53 % at confirmation; tondo 2026-10-10: a probe passed an empty set → [teeth](evidence/teeth.md)
 - **Confidence:** VERIFIED
 - **Gate:** each zero count is printed beside its positive-control count (> 0); the gate reads raw rows, not report flags; a probe reports `valid=n/n` and fails one sabotage; a backtest scores at the event's own confirmation, over candidates knowable then, beside an every-candle control
 - **Valid while:** any detector or backtest · last_validated: 2026-10-16
@@ -30,7 +30,7 @@ A gate that cannot fail proves nothing. Each rule below says what must be true b
 - **Kind:** invariant — why: one-shot orderings are coin tosses and a range-inside-range test fails identical builds.
 - **Evidence:** arrows-game 2026-09-25: range-inside-range failed identical builds on 4 of 5 metrics (n=8); 2026-09-30: +2.4034 ms against a 0.0781 ms null, replicated in 16 shuffled runs → [perf-stats](evidence/perf-stats.md)
 - **Confidence:** VERIFIED
-- **Gate:** the report shows n per arm, run order, null spread, effect and p or the replication; no claim below the null spread; the series runs to its planned n (early stop flipped 15 of 87 verdicts, TEST-902)
+- **Gate:** the report shows n per arm, run order, null spread, effect and p or the replication; no claim below the null spread; the series runs to its planned n
 - **Valid while:** emulator or device timing · last_validated: 2026-10-07
 - **Source:** TEST-003
 
