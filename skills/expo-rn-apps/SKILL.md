@@ -52,6 +52,15 @@ Measured on our Expo apps. Gates say what must be true when you finish; the evid
 - **Valid while:** `react-native@0.86` · last_validated: 2026-10-06
 - **Source:** EXPO-006
 
+### EXPO-007 · Visibility never waits on an animation completing
+- **Rule:** When opacity, scale or a screen exit reaches its resting value only through an animation or its callback, add a deterministic settle that changes the React tree (a JS timer plus an AppState-active fallback).
+- **Kind:** invariant — why: it blanks the UI for exactly the players who turned animations off.
+- **Evidence:** geoguesser 2026-09-16: icon blank on 4 of 5 fresh installs at animator scale 0, 0 of 5 after the fix; arrows-game 2026-09-09: splash exit only from a completion callback → [animation-settle](evidence/animation-settle.md)
+- **Confidence:** VERIFIED
+- **Gate:** with animator scale 0, open the screen fresh ≥5 times and count distinct colours in the element's box (1 = blank); also background the app mid-animation
+- **Valid while:** `ctx:react-native` Reanimated `entering`/callbacks · last_validated: 2026-09-16
+- **Source:** EXPO-007
+
 ## Gates before you report done
 - Reduced motion: EXPO-001 audit test, the device capture, timing evidence ON and OFF.
 - Env flags: EXPO-002 bundle counts, with the positive control.
