@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.1 · 2026-12-09
+
+The `fg-wait-guard` experiment is closed and the hook removed (owner decision, 2026-12-09).
+
+- **Judged 2026-12-09** by the pre-registered judge (`~/.claude/process-metrics/reports/fg-wait-verdict-2026-12-09.md`): FG-WAIT-R1 met (foreground calls ≥ 300 s per 1,000 Bash calls: arrows-game 16.76 → 0.00, geoguesser 10.67 → 0.19; workarounds and the zsh `=` null flat), but the hook denied 1 call in 30 days, so the drop is not attributable to it.
+- **Removed:** `tools/hooks/fg-wait-guard.sh`, `tools/hooks/README.md`, `tests/test_hook.py`, and the "Experiment, not a rule" section of `agent-process`. The outcome is in `agent-process/evidence/waits.md`; the owner removed the registration from `~/.claude/settings.json`.
+- README "Pending" drops the two fg-wait items; TOOL-008's re-measure no longer leans on the hook log.
+
+### Rulings
+- **R75 · Remove the hook, keep the prose.** The behaviour stopped without the hook acting (1 deny against ~570 fewer long calls), and its value as a backstop was ≤ 10 min a month. PROC-001's wait rules carry the behaviour; a rise in foreground calls ≥ 300 s reopens it.
+
 ## 0.8.0 · 2026-12-09
 
 Lessons from tondo's crew-retention plan (Tasks 1–9 run by Sonnet and Haiku implementers with per-task reviews, then two Opus whole-branch reviews; Task 10, the live Neon deploy, is owner-gated and has not run). Sources: tondo `.superpowers/sdd/2026-10-10-crew-retention/` (`progress.md`, `task-2-report.md` … `task-9-report.md`, `final-fix-report.md`), tondo memory `brief-predicted-red-is-a-hypothesis.md` and `measured-the-component-not-the-container.md`, and branch `crew-retention` (`server/db.js`, `server/migrate.js`, `test/db.test.mjs`, `scripts/shoot.js`). Every number below was re-read in those files.
