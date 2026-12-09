@@ -61,8 +61,5 @@ How the work is run, measured across ~93 helper runs and several projects. The o
 - **Valid while:** owner-run projects · last_validated: 2026-10-10
 - **Source:** PROC-007
 
-## Experiment, not a rule: `fg-wait-guard`
-[`tools/hooks/fg-wait-guard.sh`](../../tools/hooks/README.md) denies only foreground `until`/`while … sleep` Bash calls with `timeout` ≥ 300000. Owner-registered 2026-10-07 11:45. Baseline frozen in `~/.claude/process-metrics/reports/fg-wait-baseline-2026-10-07.*`; judged 2026-11-06 by `harness-audit --judge-fg-wait` (rule FG-WAIT-R1: foreground calls ≥ 300 s per 1,000 down ≥ 50 % in both strata, workaround detector and zsh `=` null flat; workarounds rising = remove). Kill switch `CLAUDE_HOOK_FG_WAIT_OFF=1`.
-
 ## Not covered / defer to
 Parallel dispatch: `superpowers:dispatching-parallel-agents`, `superpowers:subagent-driven-development`. Worktree mechanics: `superpowers:using-git-worktrees`. Caches and indexes (PROC-003): `code-and-doc-lookup`. Hand-back, retries, timeouts: `tool-reliability`.

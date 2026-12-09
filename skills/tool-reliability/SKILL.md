@@ -38,7 +38,7 @@ Synced with `~/.claude/CLAUDE.md` §11 (135k calls, 34 projects); kinds and numb
 - **Rule:** Before repeating an identical call, state what changed since it failed (time, input, environment); if nothing did, change the input.
 - **Kind:** heuristic — goal: no blind retry loops without cutting retries that succeed; override: stronger case evidence, stated in the report; expires: 2026-11-06
 - **Evidence:** 41 identical-retry loops cost 3.7–10 h; 21 ended in success, so a hard stop would cut successes too → [study](evidence/tool-study.md)
-- **Confidence:** INFERRED — the effect is untested; re-measure with a harness-audit run on 2026-11-06 (the hook logs no outcomes)
+- **Confidence:** INFERRED — the effect is untested; re-measure from transcripts with a harness-audit run (due 2026-11-06)
 - **Gate:** a repeated identical failed call names a change in its description
 - **Valid while:** any tool · last_validated: 2026-10-07
 - **Source:** TOOL-008
