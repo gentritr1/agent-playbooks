@@ -62,4 +62,4 @@ How the work is run, measured across ~93 helper runs and several projects. The o
 - **Source:** PROC-007
 
 ## Not covered / defer to
-Parallel dispatch: `superpowers:dispatching-parallel-agents`, `superpowers:subagent-driven-development`. Worktree mechanics: `superpowers:using-git-worktrees`. Caches and indexes (PROC-003): `code-and-doc-lookup`. Hand-back, retries, timeouts: `tool-reliability`.
+Parallel dispatch: only independent tasks that would each fill a context, one review of the whole branch at the end. Worktree mechanics: the `EnterWorktree` tool. Caches and indexes (PROC-003): `code-and-doc-lookup`. Hand-back, retries, timeouts: `tool-reliability`.

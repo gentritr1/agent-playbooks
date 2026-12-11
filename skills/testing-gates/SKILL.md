@@ -8,7 +8,7 @@ description: Before writing or trusting a test, gate, detector or benchmark, A/B
 A gate that cannot fail proves nothing. Each rule below says what must be true before a verdict counts.
 
 ### TEST-001 · New tests go red first and have teeth
-- **Rule:** Show each new test failing on the pre-fix tree, and a mutant of the guarded line failing it; plan-written tests too.
+- **Rule:** Each new test that guards a fix or gate fails on the pre-fix tree and on a mutant of the guarded line; plan-written tests too.
 - **Kind:** invariant — why: tests that pass on the broken tree, or catch no mutant, approve anything.
 - **Evidence:** arrows-game 2026-09-24: per-guard table, all caught; secret-dictator-v2: all seven mutants first "reported clean"; tondo 2026-10-10: 14 of 34 mutants survived plan-written tests → [teeth](evidence/teeth.md)
 - **Confidence:** VERIFIED
@@ -53,11 +53,11 @@ A gate that cannot fail proves nothing. Each rule below says what must be true b
 - **Source:** TEST-005
 
 ### TEST-006 · Numbers from briefs are hypotheses until recounted
-- **Rule:** Recount any target, share, baseline or test count from live code or data at the current commit before using it.
+- **Rule:** Recount any target, share, baseline or count from a brief, memory or earlier session at the current commit before using it.
 - **Kind:** invariant — why: quoted numbers go stale and unmeasured thresholds are often unreachable.
 - **Evidence:** arrows-game 2026-10-06: a brief's "1/2 Normal" share was 4/6 in code; lucky-shelf: brief thresholds caught 84 % of days → [stale-numbers](evidence/stale-numbers.md)
 - **Confidence:** VERIFIED
-- **Gate:** every number in the report names the command and commit that produced it
+- **Gate:** every carried-over number names the command and commit that recounted it
 - **Valid while:** any project · last_validated: 2026-10-10
 - **Source:** TEST-006
 
@@ -74,4 +74,4 @@ A gate that cannot fail proves nothing. Each rule below says what must be true b
 Red then green, with a caught mutant (001); positive control beside each zero (002); null spread and replication (003); sample reconciliation (004); flags from runtime (005); provenance of every number (006).
 
 ## Not covered / defer to
-TDD workflow: `superpowers:test-driven-development`. Final claims: `superpowers:verification-before-completion`. Debugging: `superpowers:systematic-debugging`.
+TDD and debugging workflow: left to the model; this skill sets only what must be true at the end.

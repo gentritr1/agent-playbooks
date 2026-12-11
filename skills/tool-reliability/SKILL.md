@@ -12,7 +12,7 @@ Synced with `~/.claude/CLAUDE.md` §11 (135k calls, 34 projects); kinds and numb
 - **Kind:** heuristic — goal: fewer failed turns and no silent no-match edits; override: stronger case evidence, stated in the report; expires: 2027-01-05
 - **Evidence:** within-agent failure odds Read 0.23, Edit 0.43, Write 0.09 vs shell forms; part of the gap is the classifier and guard Bash hits; the saving is turns, not hours → [study](evidence/tool-study.md)
 - **Confidence:** VERIFIED — within-agent odds ratios whose CIs exclude 1
-- **Gate:** no `sed -i`, heredoc or `cat >` file writes
+- **Gate:** multi-line edits and new files go through Edit or Write; shell edits are one-pattern substitutions
 - **Valid while:** this permission mode and sandbox (re-measure when either changes) · last_validated: 2026-10-07
 - **Source:** TOOL-001
 
@@ -39,7 +39,7 @@ Synced with `~/.claude/CLAUDE.md` §11 (135k calls, 34 projects); kinds and numb
 - **Kind:** heuristic — goal: no blind retry loops without cutting retries that succeed; override: stronger case evidence, stated in the report; expires: 2026-11-06
 - **Evidence:** 41 identical-retry loops cost 3.7–10 h; 21 ended in success, so a hard stop would cut successes too → [study](evidence/tool-study.md)
 - **Confidence:** INFERRED — the effect is untested; re-measure from transcripts with a harness-audit run (due 2026-11-06)
-- **Gate:** a repeated identical failed call names a change in its description
+- **Gate:** no identical failed call runs a third time
 - **Valid while:** any tool · last_validated: 2026-10-07
 - **Source:** TOOL-008
 
@@ -71,7 +71,7 @@ Synced with `~/.claude/CLAUDE.md` §11 (135k calls, 34 projects); kinds and numb
 - **Source:** TOOL-006
 
 ## Gates before you report done
-File tools (001); no zsh or `bfs` errors (002); no guard rejection (007); repeats name a change (008); timeouts read, not rerun (009); conditions cite a rerun (005); no parked agent (006).
+File tools (001); no zsh or `bfs` errors (002); no guard rejection (007); no third identical failure (008); timeouts read, not rerun (009); conditions cite a rerun (005); no parked agent (006).
 
 ## Not covered / defer to
-Waits: PROC-001. Browser pane, permission denials, script-on-one-input: §11 notes in [study](evidence/tool-study.md); browser: `anthropic-skills:built-in-browser`. Debugging: `superpowers:systematic-debugging`.
+Waits: PROC-001. Browser pane, permission denials, script-on-one-input: §11 notes in [study](evidence/tool-study.md); browser: `anthropic-skills:built-in-browser`.

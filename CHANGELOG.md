@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.8.2 · 2026-12-11
+
+Audit against Anthropic's "Unhobbling agent harnesses" (claude.dev, 2026-12-08), cross-checked by a Fable 5.2 reviewer. The post measured verification rituals, per-stage reviewers, mandated delegation and booster wording as cost without accuracy on Opus 5 and later. The owner disabled the superpowers plugin and set ponytail's default mode to off the same day.
+
+- **Superpowers references removed** from `agent-process`, `testing-gates` and `tool-reliability` "Not covered" lines; the plugin no longer loads. Parallel dispatch now reads "independent tasks that would each fill a context, one review of the whole branch at the end" instead of routing to a per-task implementer-plus-reviewer skill.
+- **TOOL-001 gate narrowed:** Edit/Write for exact or multi-line replacements and new files; one-pattern mechanical shell substitutions are allowed, as the current auto-mode system prompt permits. Evidence and `last_validated` unchanged.
+- **TOOL-008 gate:** "names a change in its description" (narration) → "no identical failed call runs a third time" (an observable check). Still EXPIRED (2026-11-06) and INFERRED; re-measure or retire.
+- **LOOK-001 gate:** drops "searches name a call or write pattern" (procedure); keeps the line-range and `description:`-first checks the trials measured.
+- **TEST-001 scoped** to tests that guard a fix or gate (plan-written tests still included; the 14-of-34 evidence is unchanged). **TEST-006 scoped** to numbers carried from a brief, memory or an earlier session, not ones produced this turn.
+- **CONTRIBUTING:** gates check finished work rather than narration; no caps emphasis; behaviour rules name the model they were measured on and are re-checked on a model change.
+- **Evals:** none added. These changes narrow when rules fire; the eval cases are still stubs (R73), and running them is the open before/after measurement.
+
+### Rulings
+- **R76 · Narrow, don't delete.** Every rule kept its evidence and id; only gates and scopes moved. Measured world facts, `Valid while` lines and the one-line "Gates before you report done" summaries stay: the post endorses completion criteria and stated reasons.
+
 ## 0.8.1 · 2026-12-09
 
 The `fg-wait-guard` experiment is closed and the hook removed (owner decision, 2026-12-09).

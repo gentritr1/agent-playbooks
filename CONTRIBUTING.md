@@ -20,7 +20,8 @@
 - **Confidence.** VERIFIED means measured, replicated or gate-proven in a named run. INFERRED means plausible and unmeasured; say why.
 - **Valid while.** Backticked `name@version` tokens are compared with the target project by `tools/check-applicability.py` (installed version first, then the declared range). `ctx:` tokens (`android`, `vercel`, `neon`, `postgres`, `web`, `wasm`, `ads`, `react-native`, `expo`, `jest`, `git`, `ios`, `any`) are detected from the project root (the docstring of `tools/check-applicability.py` lists each detector; `web` includes an `index.html` at the root or in `web/`/`public/`, and `wasm` an Emscripten reference in the root Makefile or CMakeLists.txt). `claude-code@<version>` tags rules about harness behaviour (timeouts, the worktree guard, the Bash default); it is compared with `claude --version` and is UNKNOWN when the CLI cannot be read. Free text records platform and conditions.
 - **Evidence files** are short extracts, each with a `**Source:**` line naming project paths. No raw transcripts, no secrets, no ad unit ids, no hostnames, no personal data beyond project names.
-- **Prefer goals and gates to procedures.** Write what must be true at the end. Keep a procedure only when the procedure is itself the invariant (the release recipe).
+- **Prefer goals and gates to procedures.** Write what must be true at the end. Keep a procedure only when the procedure is itself the invariant (the release recipe). A gate checks the finished work, not that the agent narrated a step ("names a change in its description" is a ritual; "no third identical failure" is a check). No IMPORTANT/MUST/caps emphasis.
+- **Rules about agent behaviour** (not world facts) name the model they were measured on in `Valid while` free text (e.g. `model: Opus 5.5`), and are re-checked against a few real tasks when the default model changes: stronger models drop the need for many of them.
 
 ## Budgets (the lint fails above them)
 
