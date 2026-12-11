@@ -12,7 +12,7 @@ Where answers come from. Measured on arrows-game: 12 code questions across grep,
 - **Kind:** heuristic — goal: fewer context bytes for the same answers; override: stronger case evidence, stated in the report; expires: 2027-01-06
 - **Evidence:** 12 questions: refined grep 43.3k chars vs 81.1k baseline (total −47 %, median per question +34 % saving); ast-grep 45.8k (total −44 %), so the saving is the question, not the tool; 12 memory questions: refined grep 12 of 12 correct, 45.9k vs 77.8k chars (total −41 %, median per question +40 % saving), ahead of an Obsidian MCP server, basic-memory and an index → [tool-trials](evidence/tool-trials.md), [memory-trials](evidence/memory-trials.md)
 - **Confidence:** INFERRED — the code control was written with hindsight; the memory set had one grader and one question set; untested on fresh tasks
-- **Gate:** searches name a call or write pattern; reads of large files carry a line range; a memory search lists files with their `description:` before any note is read
+- **Gate:** reads of large files carry a line range; memory notes are chosen from their `description:` lines before one is read
 - **Valid while:** grep and Read in Claude Code · last_validated: 2026-10-08
 - **Source:** LOOK-001
 
