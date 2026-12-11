@@ -1,6 +1,6 @@
 ---
 name: agent-process
-description: Before delegating, long waits or commands, worktrees, merges, commits or deletions, or speed changes.
+description: Before delegating, long commands, waits, worktrees, merges, commits, deletions, speed changes.
 ---
 
 # Agent process

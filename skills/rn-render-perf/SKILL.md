@@ -1,6 +1,6 @@
 ---
 name: rn-render-perf
-description: Before dense or animated RN drawing, jank/fps, Skia/SkSL or gfxinfo.
+description: Before dense or animated RN drawing, jank/fps, Skia/SkSL, gfxinfo.
 ---
 
 # React Native rendering performance

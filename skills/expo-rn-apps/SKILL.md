@@ -1,6 +1,6 @@
 ---
 name: expo-rn-apps
-description: Before Expo/React Native animation, reduced motion, EXPO_PUBLIC flags, Hermes perf, react-native-svg or Android text fitting.
+description: Before Expo/React Native animation, reduced motion, EXPO_PUBLIC flags, Hermes, react-native-svg, Android text fitting.
 ---
 
 # Expo / React Native apps

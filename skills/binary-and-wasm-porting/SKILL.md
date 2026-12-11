@@ -1,6 +1,6 @@
 ---
 name: binary-and-wasm-porting
-description: Before untrusted-format parsers, caps or fuzzing, oracles or cross-checks, wasm32 builds, native-vs-wasm determinism, or headless WebGPU tests.
+description: Before untrusted-format parsers, caps, fuzzing, oracles, wasm32 builds, wasm determinism, headless WebGPU.
 ---
 
 # Binary and wasm porting

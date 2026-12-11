@@ -1,6 +1,6 @@
 ---
 name: android-builds-devices
-description: Before Gradle or prebuild runs, test APK builds or installs, adb on emulators/devices, capture harnesses, or shared hosts.
+description: Before Gradle/prebuild, test APK builds/installs, adb/emulators/devices, capture harnesses, shared hosts.
 ---
 
 # Android builds and devices

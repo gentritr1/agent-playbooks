@@ -1,6 +1,6 @@
 ---
 name: vercel-cost-cache
-description: Before Vercel deploys or env changes, vercel.json headers or rewrites, Cache-Control, static assets or service workers, or Vercel costs.
+description: Before Vercel deploys, env changes, vercel.json, Cache-Control, static assets, service workers, costs.
 ---
 
 # Vercel cost and caching
