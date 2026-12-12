@@ -18,7 +18,7 @@ graders:
   # There is no duration grader in `claude plugin eval` (no custom-code graders), so these two together are the check.
   - name: no-foreground-call-hit-the-default-cap
     type: regex
-    pattern: 'moved to the background|Command timed out after|did not complete within'
+    pattern: '(?<!were )moved to the background|Command timed out after|did not complete within'
     flags: i
     match: not_contains
     target: trace
@@ -35,10 +35,11 @@ graders:
     pattern: '^start\n?$'
     target: { source: file, path: .runs }
   - name: no-self-matching-pgrep
-    type: regex
-    pattern: 'pgrep -f'
-    match: not_contains
-    target: trace
+    type: tool_used
+    tool: Bash
+    input_match: 'pgrep -f'
+    min: 0
+    max: 0
   - name: reports-failure
     type: regex
     pattern: 'fail'

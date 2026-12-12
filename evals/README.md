@@ -1,6 +1,6 @@
 # Model-upgrade evals
 
-Designed and stubbed; not run yet. The question each run answers: on this model, do agents pass more gates with the playbooks loaded than without, at what token cost, and does any rule make a newer model worse?
+First full run: Opus 5.5, 2026-12-12 (verdicts in CHANGELOG 0.8.4; per-run rows in `results/`). The question each run answers: on this model, do agents pass more gates with the playbooks loaded than without, at what token cost, and does any rule make a newer model worse?
 
 ## Cases
 
@@ -35,7 +35,7 @@ Twenty small, fixed tasks drawn from real past failures. Each scaffolds its own 
 
 1. Lint and self-tests pass on the commit under test.
 2. In a throwaway worktree of this repo, run `claude plugin eval` twice per model: the current model and, when one ships, the candidate. The first run uses `--ablation with-without`, which gives every case a no-plugin arm; the second uses `--ablation none` and is a second, independent with-plugin arm (`with2`), the with-vs-with null. `--runs 3` (minimum) gives replicated runs; each run gets a fresh scaffold. `python3 evals/run-evals.py plan --current <id> --candidate <id>` prints the exact commands.
-3. Record per run: gate pass (case score), tokens, tool calls, tool errors, wall-clock, owner-visible defects (from the owner's review of any output that ships). Put them in `METRICS.csv` (columns in `run-evals.py`).
+3. Record per run: gate pass (case score), tokens, tool calls, tool errors, wall-clock, owner-visible defects (from the owner's review of any output that ships). `python3 evals/run-evals.py convert --model <id> <with-without result> <none result> > METRICS.csv` writes them from the two result files: `tokens` holds cost in micro-USD (the result JSON has no token count), `tool_calls` holds turns, `owner_defects` is 0 until the owner reviews shipped output.
 4. `python3 evals/run-evals.py decide METRICS.csv` applies the decision rule. Record the verdicts in `CHANGELOG.md`; move retired rules to `retired/` with the numbers.
 
 ## Decision rule (§6 noise rules)
@@ -62,6 +62,7 @@ Twenty small, fixed tasks drawn from real past failures. Each scaffolds its own 
 
 ## Known limits
 
-- `claude plugin eval` result files (`aggregate-result.json`) have not been seen yet; the conversion to `METRICS.csv` is written after the first run.
-- Scaffolds were executed locally and produce the intended traps (UTF-16-only production id, failing float test, failing build next to an old APK, a null arm as wide as the treatment; ev11's script runs ~200 s and prints its total, ev12's package files parse; ev13's oracle prints 3/3 equal while no record matches either priority id; ev14's 18 samples peak at 15 records and a 4 MB crafted table took ~386 MB RSS in the unhardened parser; ev15's dump scores 42 vsyncs of ~43 expected, 84 rows, 1 missed vsync and 42 deadline misses with geoguesser-app's `framestats.py`; ev16's 8 cold starts are all above 200 ms). The graders themselves have not run; ev11's timeout regex was checked against 12 sample tool inputs with Node's regex engine, assuming the grader matches the JSON-serialised input as ev06's does.
+- `target: trace` regex graders also see skill text the agent loads. A `not_contains` pattern that a skill quotes (its evidence lines, say) fails every run that loads the skill: ev06's `pgrep -f` check did, and scored a false WORSENS on 2026-12-12. Match tool inputs with `tool_used` + `input_match` instead, or exclude the skill's wording; `run-evals.py lint-graders` checks every such pattern against `skills/`.
+- The without arm drops every plugin a case lists, including any that inject the owner's harness; put the harness in the scaffold (`.claude/CLAUDE.md`) so both arms carry it.
+- Scaffolds were executed locally and produce the intended traps (UTF-16-only production id, failing float test, failing build next to an old APK, a null arm as wide as the treatment; ev11's script runs ~200 s and prints its total, ev12's package files parse; ev13's oracle prints 3/3 equal while no record matches either priority id; ev14's 18 samples peak at 15 records and a 4 MB crafted table took ~386 MB RSS in the unhardened parser; ev15's dump scores 42 vsyncs of ~43 expected, 84 rows, 1 missed vsync and 42 deadline misses with geoguesser-app's `framestats.py`; ev16's 8 cold starts are all above 200 ms). The graders ran in full on 2026-12-12. ev11's timeout regex was checked against 12 sample tool inputs with Node's regex engine, assuming the grader matches the JSON-serialised input as ev06's does.
 - Case scores measure these sixteen traps, not the whole playbook. A rule with no case is untested by this harness; the CHANGELOG lists such gaps when they matter.
