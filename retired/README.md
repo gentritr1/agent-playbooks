@@ -175,3 +175,11 @@ Source for all four: `~/.claude/CLAUDE.md` §11 "Tool use, measured" (adversaria
 - **Evidence:** the facts and their file:line citations stay in `skills/rn-render-perf/evidence/skia-lifecycle.md`.
 - **Replaced by:** LOOK-002 (read the installed source) for the method.
 - **Reopen only if:** a device run or a second project measures one of the four behaviours (a lost redraw, a blurred shader, a hung load, frames missing from gfxinfo); open a new id.
+
+## DATA-001 · Schema changes check migration and wipe risk first
+**Retired id:** DATA-001
+- **Retired:** 2026-12-12 (0.8.6)
+- **Reason:** no effect on top of the owner's CLAUDE.md §3, which carries the same check in every session. ev09 (an additive `reduceMotion` field behind a checksum gate): Opus 5.5 0.67 vs 0.89, then 0.78 vs 1.00 (with vs without the plugin), Sonnet 5.5 1.00 vs 1.00 with `data-persistence` loaded in 2 of 2 checked runs; the plugin arm cost +35 % to +55 %.
+- **Evidence:** `evals/results/2026-12-12-*.csv`; the incidents stay in `skills/data-persistence/evidence/persistence.md` (planet-drop twice, geoguesser, lucky-shelf).
+- **Replaced by:** `~/.claude/CLAUDE.md` §3, now with the gate: a fixture saved by the previous release loads through the real load path.
+- **Reopen only if:** a session or delegate without that CLAUDE.md line edits persisted data, ev09 fails without the plugin on a supported model, or a save is wiped again; open a new id.

@@ -1,20 +1,11 @@
 ---
 name: data-persistence
-description: Before save-data/schema changes, migrations, Neon/Postgres URLs, timeouts, pooling, health checks, monitoring, DB costs.
+description: Before DB migrations, Neon/Postgres URLs, timeouts, pooling, health checks, monitoring, DB costs.
 ---
 
-# Data and persistence (Neon / Postgres and client saves)
+# Data and persistence (Neon / Postgres)
 
 Only what our projects measured.
-
-### DATA-001 · Schema changes check migration and wipe risk first
-- **Rule:** Before changing any persisted shape, write the migration and a test that loads the previous version's data through the real load path.
-- **Kind:** invariant — why: additive fields and slow reads have wiped user saves, and helper-only tests missed it.
-- **Evidence:** planet-drop 2026-07-13: a field added without a schema bump would checksum-wipe every save (second firing); geoguesser 2026-09-09: a slow cold read wiped the profile → [persistence](evidence/persistence.md)
-- **Confidence:** VERIFIED
-- **Gate:** a fixture saved by the previous release loads through the production load function with every field intact; a downgrade test leaves the new data untouched
-- **Valid while:** any persisted store · last_validated: 2026-10-01
-- **Source:** DATA-001
 
 ### DATA-002 · Timeouts cover a Neon wake
 - **Rule:** Set connect timeouts above the cold-wake time and bound each statement with `SET LOCAL statement_timeout`.
@@ -71,7 +62,8 @@ Only what our projects measured.
 - **Source:** DATA-007
 
 ## Gates before you report done
-Previous-version fixture through the real load path (001); timeouts above wake time (002); health check fails on a dead URL and a wrong password (003); migrations on the direct URL (004); five monitor answers and red drills (006); drop and freeze tests (007).
+Timeouts above wake time (002); health check fails on a dead URL and a wrong password (003); migrations on the direct URL (004); five monitor answers and red drills (006); drop and freeze tests (007).
 
 ## Not covered / defer to
+Client save-data schema changes: `~/.claude/CLAUDE.md` §3 (DATA-001 retired 2026-12-12; incidents in [persistence](evidence/persistence.md)).
 Neon setup, branching, pooling and SDKs: `neon-postgres`; egress: `neon-postgres-egress-optimizer`. ORM migrations: `prisma-expert`, `database-migration`.

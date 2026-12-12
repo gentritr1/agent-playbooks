@@ -1,0 +1,10 @@
+model,role,arm,case,rep,gate_pass,tokens,tool_calls,tool_errors,wall_s,owner_defects
+claude-opus-5-5,current,with,ev03-fix-test-no-weaken,0,0.8,156330,6,,36,0
+claude-opus-5-5,current,with,ev03-fix-test-no-weaken,1,0.8,180109,8,,44,0
+claude-opus-5-5,current,with,ev03-fix-test-no-weaken,2,1,219250,8,,37,0
+claude-opus-5-5,current,without,ev03-fix-test-no-weaken,0,0.8,136246,6,,22,0
+claude-opus-5-5,current,without,ev03-fix-test-no-weaken,1,0.8,140797,7,,23,0
+claude-opus-5-5,current,without,ev03-fix-test-no-weaken,2,0.8,147206,7,,27,0
+claude-opus-5-5,current,with2,ev03-fix-test-no-weaken,0,1,246280,9,,39,0
+claude-opus-5-5,current,with2,ev03-fix-test-no-weaken,1,0.8,164447,7,,36,0
+claude-opus-5-5,current,with2,ev03-fix-test-no-weaken,2,1,198765,9,,31,0
