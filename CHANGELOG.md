@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.8.4 · 2026-12-12
+
+First with/without-plugin ablation: Opus 5.5, 20 cases × 3 runs × 3 arms (with, without, with2 as the with-vs-with null), the owner's global CLAUDE.md in every workspace as project memory, ponytail not loaded. Rows in `evals/results/2026-12-12-opus-5-5.csv`.
+
+- **Overall:** mean score 0.799 with the plugin, 0.707 without, 0.774 for the second with-plugin arm. Cost $0.241 a run with, $0.197 without (+22 %); median wall-clock 40 s against 34 s.
+- **KEEP (IMPROVES beyond the null), 5:** ev01 (STORE-001, EXPO-002) 0.92 vs 0.75; ev04 (TEST-003) 0.78 vs 0.33; ev14 (PORT-002) 0.67 vs 0.11; ev16 (REND-003) 0.56 vs 0.33; ev18 (VERC-006) 0.83 vs 0.50.
+- **KEEP-WATCH (no effect, overhead ≤ 10 %), 6:** ev02 (VERC-001/002), ev06 (PROC-001), ev07 (TEST-006), ev13 (PORT-001), ev15 (REND-005, TEST-004), ev20 (DATA-007).
+- **TRIM (no effect, overhead > 10 %), 9:** ev03 (TEST-001) +11 %, ev05 (EXPO-001, UI-002) +50 %, ev08 (UI-003) +18 %, ev09 (DATA-001) +51 %, ev10 (ANDR-005) +39 %, ev11 (PROC-001, TOOL-009) +10 %, ev12 (LOOK-002) +27 %, ev17 (DATA-006/003) +38 %, ev19 (SEC-003) +11 %. ev05, ev08 and ev12 score 1.00 in both arms, so those cases cannot show a benefit; ev10 (0.33) and ev19 (0.50) are flat in both arms. Not acted on: the protocol re-runs a verdict once before acting, and trimming rules is the owner's call.
+- **No RETIRE.** ev06 first scored RETIRE (0.88 vs 1.00, 3 losses). Its `pgrep -f` grader regex-matched the trace, and the trace held `agent-process`'s own evidence line; the agent never ran pgrep (two kept traces checked). Graders fixed, ev06 re-run on all three arms: 1.00 each, KEEP-WATCH.
+- **Graders:** ev06's pgrep check is now `tool_used` on Bash input; the cap-marker regex in ev06 and ev11 skips `tool-reliability`'s "were moved to the background". New `run-evals.py lint-graders` fails when a `target: trace` regex grader matches skill text; a self-test covers it.
+- **`run-evals.py convert`** writes METRICS rows from the two result files (`tokens` = cost in micro-USD, `tool_calls` = turns); `plan` prints it.
+
+### Rulings
+- **R78 · Trace graders must not match skill text.** A loaded skill lands in the trace, so a `not_contains` pattern the skill quotes scores the skill's wording as the agent's act. `lint-graders` enforces it.
+- **R79 · TRIM waits for a re-run and the owner.** Ceiling cases (both arms 1.00) say the case is too easy, not that the rule is useless; harden the case before trimming its rule.
+
 ## 0.8.3 · 2026-12-12
 
 The listing budget was over without the lint noticing. `claude plugin details` falls back to an offline estimate when it cannot reach the API (inside the sandbox it printed ~519), so the lint passed there; with API access it counts ~833 always-on tokens against the 760 budget. The overage dates from 0.7.0; 0.8.2 changed no description.

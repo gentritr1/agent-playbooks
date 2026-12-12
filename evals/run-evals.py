@@ -14,7 +14,11 @@ usage:
 METRICS.csv columns: model,role,arm,case,rep,gate_pass,tokens,tool_calls,tool_errors,wall_s,owner_defects
   role: current | candidate     arm: with | without | with2     gate_pass: 0..1 (the case score)
   with2 is a second, independent with-plugin arm (same model, same case): the with-vs-with null.
-Converting `aggregate-result.json` into this CSV is a manual step until the first real run shows its schema.
+  python3 evals/run-evals.py convert --model MODEL [--role current] ABLATION.json NULL.json > METRICS.csv
+      rows from the --ablation with-without result and the --ablation none result (arm=with2);
+      `tokens` holds cost in micro-USD and `tool_calls` agent turns (see convert()).
+  python3 evals/run-evals.py lint-graders
+      exit 1 when a `target: trace` regex grader matches skill text (a loaded skill would trip it).
 
 Decision rule (per model role and case; replicated runs only, one-shot wins do not count):
   pair reps by index; wins = reps where with > without, losses = reps where without > with.
@@ -78,11 +82,75 @@ def cmd_plan(args: argparse.Namespace) -> int:
         print(f"claude plugin eval . --model {model} --runs {args.runs} --ablation none \\\n"
               f"  --scaffold --allow-tools Bash Write Edit --trust-plugin --no-publish \\\n"
               f"  --max-cost-usd {args.max_cost_usd} --output-dir {out}-null --json {out}-null/result.json")
-    print("# 3. Convert each result.json into METRICS.csv rows (see the module docstring), then:")
+    print("# 3. Convert both result.json files into METRICS.csv rows (once per model, appending), then decide:")
+    for i, (role, model) in enumerate(models):
+        out = f"evals/runs/{stamp}-{role}-{model}"
+        print(f"python3 evals/run-evals.py convert --model {model} --role {role}{' --no-header' if i else ''} "
+              f"{out}/result.json {out}-null/result.json {'>>' if i else '>'} evals/runs/METRICS.csv")
     print("python3 evals/run-evals.py decide evals/runs/METRICS.csv")
     print("# 4. Record the verdicts in CHANGELOG.md; move RETIRE rules to retired/ with the numbers.")
     print(f"git -C {ROOT} worktree remove {wt}   # after copying evals/runs/ out")
     return 0
+
+
+COLUMNS = ["model", "role", "arm", "case", "rep", "gate_pass", "tokens", "tool_calls", "tool_errors", "wall_s",
+           "owner_defects"]
+
+
+def convert(ablation: dict, null: dict, model: str, role: str) -> list[dict]:
+    """METRICS rows from two `claude plugin eval --json` results: an --ablation with-without run and an
+    --ablation none run (its with arm becomes with2). The result JSON carries no token count, so `tokens`
+    holds cost in micro-USD: same model and arms, so the with/without ratio is the overhead decide() needs.
+    `tool_calls` holds agent turns. A run that errored is left out (it decides nothing)."""
+    rows = []
+    for result, arms in ((ablation, {"with": "with", "without": "without"}), (null, {"with": "with2"})):
+        for case in result["cases"]:
+            for src, arm in arms.items():
+                for rep, run in enumerate(case["arms"].get(src, [])):
+                    if run.get("error") is not None:
+                        continue
+                    rows.append({"model": model, "role": role, "arm": arm, "case": case["name"], "rep": rep,
+                                 "gate_pass": run["score"], "tokens": round((run.get("costUsd") or 0) * 1e6),
+                                 "tool_calls": run.get("turns") or 0, "tool_errors": "",
+                                 "wall_s": round(run.get("durationSeconds") or 0), "owner_defects": 0})
+    return rows
+
+
+def cmd_convert(args: argparse.Namespace) -> int:
+    import json
+    with open(args.ablation, encoding="utf-8") as a, open(args.null, encoding="utf-8") as n:
+        rows = convert(json.load(a), json.load(n), args.model, args.role)
+    w = csv.DictWriter(sys.stdout, fieldnames=COLUMNS)
+    if not args.no_header:
+        w.writeheader()
+    w.writerows(rows)
+    return 0
+
+
+def lint_graders(cases: Path = CASES, skills: Path = ROOT / "skills") -> list[tuple[str, str, str]]:
+    """(case, grader, matched text) for each `target: trace` regex grader that skill text alone would trip.
+    The trace holds every skill file the agent reads, so such a pattern fails with-plugin runs on the
+    skill's wording, not the agent's behaviour (ev06's `pgrep -f`, 2026-12-12)."""
+    text = "\n".join(p.read_text(encoding="utf-8") for p in sorted(skills.rglob("*.md")))
+    hits = []
+    for case in sorted(cases.glob("*/case.yaml")):
+        for m in re.finditer(r"^  - name: (\S+)\n((?:    .*\n?)+)", case.read_text(encoding="utf-8"), re.M):
+            body = m.group(2)
+            pat = re.search(r"^    pattern: '(.*)'\s*$", body, re.M)
+            if not (pat and re.search(r"^    type: regex\b", body, re.M) and re.search(r"^    target: trace\b", body, re.M)):
+                continue
+            flags = re.I if re.search(r"^    flags: \S*i", body, re.M) else 0
+            hit = re.search(pat.group(1).replace("''", "'"), text, flags)
+            if hit:
+                hits.append((case.parent.name, m.group(1), hit.group(0)))
+    return hits
+
+
+def cmd_lint_graders(_: argparse.Namespace) -> int:
+    hits = lint_graders()
+    for case, grader, matched in hits:
+        print(f"{case}: grader {grader} matches skill text {matched!r}; match tool inputs (tool_used + input_match)")
+    return 1 if hits else 0
 
 
 def paired(with_runs: dict[int, float], without_runs: dict[int, float]) -> tuple[int, int]:
@@ -161,6 +229,15 @@ def main(argv: list[str] | None = None) -> int:
     d = sub.add_parser("decide")
     d.add_argument("metrics")
     d.set_defaults(func=cmd_decide)
+    v = sub.add_parser("convert")
+    v.add_argument("ablation", help="result.json of the --ablation with-without run")
+    v.add_argument("null", help="result.json of the --ablation none run (becomes arm=with2)")
+    v.add_argument("--model", required=True)
+    v.add_argument("--role", default="current", choices=["current", "candidate"])
+    v.add_argument("--no-header", action="store_true", help="omit the CSV header (when appending a second model)")
+    v.set_defaults(func=cmd_convert)
+    g = sub.add_parser("lint-graders")
+    g.set_defaults(func=cmd_lint_graders)
     args = ap.parse_args(argv)
     if getattr(args, "runs", 3) < 3:
         print("error: --runs must be >= 3 (one-shot wins do not count)", file=sys.stderr)

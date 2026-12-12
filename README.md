@@ -76,11 +76,11 @@ Observed (controller session and this one, 2026-10-07): with well over 100 skill
 - **Retirement is recorded.** `retired/` keeps the reason and the reopening condition, and the lint refuses a retired id.
 - **Measured, then corrected.** The eval harness in [evals/](evals/README.md) runs fixed tasks with and without the plugin on the current and any new model. Rules that do not raise the gate-pass rate, that cost tokens without benefit, or that make a newer model worse are trimmed or retired.
 
-This cannot be proven in advance. Whether a rule helps or hinders a future model is an empirical question that only the eval harness, run with replicated runs, can answer. Until it has run, every claim of benefit in this repo is a hypothesis.
+This cannot be proven in advance. Whether a rule helps or hinders a future model is an empirical question that only the eval harness, run with replicated runs, can answer. It has run once (Opus 5.5, 2026-12-12): five cases improve with the plugin beyond the noise floor; the rest show no effect. Claims of benefit outside those five cases remain hypotheses.
 
 ## Pending
 
-- The with/without-plugin ablation has not run. All 20 cases have run with the plugin only (`--ablation none`, 2026-12-12), as a before/after A/B of the owner's harness, and again for v0.8.3's trimmed descriptions.
+- The first ablation (Opus 5.5, 2026-12-12, CHANGELOG 0.8.4) returned 9 TRIM verdicts. Each needs one re-run and an owner decision; ev05, ev08 and ev12 pass at 1.00 without the plugin and need harder cases first (R79).
 - TOOL-008's re-measure from transcripts with a harness-audit run was due 2026-11-06 and has not run; the lint reports the heuristic expired.
 - ANDR-002's time saving is unproven on a loaded host; the bytes carry the rule.
 - `claude plugin details` counts ~758 always-on tokens against the 760 budget (R62, R77): the next trigger or skill needs a trim or an owner decision. In crowded sessions descriptions may still be hidden (see "Skill listing").
