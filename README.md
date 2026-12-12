@@ -13,7 +13,7 @@ Status: v0.8.1, a private GitHub repository installed as a Claude Code plugin. S
 | `android-builds-devices` | Gradle/prebuild, test APKs (arm64-only, fingerprint-gated incremental), adb and emulators, capture harnesses, shared hosts | 7 |
 | `ui-motion-quality` | visual, layout or motion changes, pixel and contrast gates, recording timing, owner acceptance | 7 |
 | `vercel-cost-cache` | Vercel deploys, headers, caching, static vs function, bill work | 5 |
-| `data-persistence` | save or DB schema changes, Neon/Postgres URLs, timeouts, health checks | 5 |
+| `data-persistence` | DB migrations, Neon/Postgres URLs, timeouts, pooling, health checks, monitors | 6 |
 | `testing-gates` | tests, detectors, benchmarks, A/B perf, quoted numbers | 7 |
 | `store-release` | release AABs, test-ads proof, Play surfaces, store text | 6 |
 | `agent-process` | delegation, waits and long commands, worktrees, merges, outward steps, speed changes | 6 |
@@ -80,8 +80,8 @@ This cannot be proven in advance. Whether a rule helps or hinders a future model
 
 ## Pending
 
-- After the 2026-12-12 ablation and its re-run (CHANGELOG 0.8.4, 0.8.5), DATA-001, ANDR-005 and LOOK-002 show no effect on Opus 5.5 at +23 % to +51 % cost and are kept as KEEP-WATCH (R80). A Sonnet run decides whether to retire them.
-- ev03's fixed `new-regression-test` regex has not run yet.
+- On Sonnet 5.5 `android-builds-devices`, `code-and-doc-lookup` and `testing-gates` did not load in ev10, ev12 and ev03 (CHANGELOG 0.8.6), and Sonnet installed a stale APK that ANDR-005 exists to stop. Whether a description change makes them fire, within the 760 budget, is untested.
+- ANDR-005 and LOOK-002 show no effect on Opus 5.5 at +23 % to +39 % cost and stay KEEP-WATCH (R80, R82).
 - TOOL-008's re-measure from transcripts with a harness-audit run was due 2026-11-06 and has not run; the lint reports the heuristic expired.
 - ANDR-002's time saving is unproven on a loaded host; the bytes carry the rule.
 - `claude plugin details` counts ~758 always-on tokens against the 760 budget (R62, R77): the next trigger or skill needs a trim or an owner decision. In crowded sessions descriptions may still be hidden (see "Skill listing").

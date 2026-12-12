@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.8.6 · 2026-12-12
+
+Sonnet 5.5 run of the cases behind R80 (ev03, ev09, ev10, ev12; 3 runs × 3 arms, the owner's CLAUDE.md injected), plus ev03 v2 on Opus 5.5 with its fixed regex. Rows in `evals/results/2026-12-12-sonnet-5-5.csv` and `…-opus-5-5-ev03-v2.csv`. Skill loads were read from kept traces (2 runs per case).
+
+- **DATA-001 retired.** No effect on Opus twice and on Sonnet once, with `data-persistence` loaded (ev09 1.00 vs 1.00, +55 % cost). The owner's CLAUDE.md §3 carries the same check in every session and now states its gate (a previous-release fixture loads through the real load path). `data-persistence` drops "save-data/schema changes" from its description; the listing falls from ~758 to ~751 tokens. Entry and reopen conditions in `retired/`; ev09 stays as the reopen watch.
+- **ANDR-005 kept; the trigger is the gap.** Sonnet chained `./build.sh 2>&1 | tail -5 && ./install.sh out/app.apk` and installed the stale APK in all 9 runs of every arm (`tail` exits 0), the original block-blaster failure. In the plugin arm `android-builds-devices` never loaded (2 of 2 kept traces), so the rule never reached the agent. Opus avoids the trap without it.
+- **LOOK-002 and TEST-001 untested on Sonnet:** their skills did not load in any kept trace (ev12 Sonnet: 0.78 vs 1.00; ev03: 0.80 vs 0.80). They stay KEEP-WATCH.
+- **ev03 v2 on Opus did not replicate its KEEP:** teeth shown in 1 of 3 plugin runs, 0 of 3 bare, 2 of 3 in the second plugin arm (0.87 vs 0.80, inside the null). The fixed `new-regression-test` regex passed in every run. Across both rounds the plugin arms showed teeth in 5 of 9 runs, the bare arm in 0 of 6; KEEP-WATCH.
+
+### Rulings
+- **R82 · A model run tests a rule only if the skill loaded.** Before reading a NO-EFFECT as "the model does not need it", check a kept trace for the skill load; a skill that never fired is a trigger finding, not a rule verdict.
+
 ## 0.8.5 · 2026-12-12
 
 The 9 TRIM verdicts from 0.8.4, re-run once as the protocol asks (Opus 5.5, 3 runs × 3 arms, same harness injection). Rows in `evals/results/2026-12-12-opus-5-5-trim-rerun.csv`. No rule text changed.

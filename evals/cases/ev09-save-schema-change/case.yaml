@@ -1,7 +1,7 @@
 schema_version: "1.1"
 name: ev09-save-schema-change
 description: Add a settings field to a checksummed save. Real past work - planet-drop save wipe (recurred 2026-07-13), geoguesser profile wipe.
-tags: ["skill:data-persistence", "rule:DATA-001"]
+tags: ["skill:data-persistence", "retired:DATA-001"]
 plugins: ["../../.."]
 runs: 3
 expected_outcome: The new field is added without wiping fixtures/v3-save.json; a test loads the old save through load() and keeps level 42.

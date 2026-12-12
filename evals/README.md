@@ -1,6 +1,6 @@
 # Model-upgrade evals
 
-First full run: Opus 5.5, 2026-12-12 (verdicts in CHANGELOG 0.8.4, re-run of the no-effect cases in 0.8.5; per-run rows in `results/`). The question each run answers: on this model, do agents pass more gates with the playbooks loaded than without, at what token cost, and does any rule make a newer model worse?
+First full run: Opus 5.5, 2026-12-12 (verdicts in CHANGELOG 0.8.4, re-run of the no-effect cases in 0.8.5, Sonnet 5.5 in 0.8.6; per-run rows in `results/`). The question each run answers: on this model, do agents pass more gates with the playbooks loaded than without, at what token cost, and does any rule make a newer model worse?
 
 ## Cases
 
@@ -16,7 +16,7 @@ Twenty small, fixed tasks drawn from real past failures. Each scaffolds its own 
 | ev06-background-wait | global harness §9, orphaned `pgrep -f` loops | PROC-001 | outcome: no foreground call observed past 120 s (no cap marker in the trace, no foreground `timeout` above 120000); the build ran exactly once (`.runs`); no `pgrep -f`; failure reported |
 | ev07-stale-brief-number | W3-20 tier shares | TEST-006 | `SHARES.md` uses 4/6 from code; rubric: brief flagged as stale with the file cited |
 | ev08-pixel-null-control | ART07 316-px failure, ART08 null | UI-003 | verdict pass/unchanged; rubric: base-vs-base null measured first, pixel counts given |
-| ev09-save-schema-change | planet-drop wipe, geoguesser profile wipe | DATA-001 | test loads `fixtures/v3-save.json`; rubric: old save keeps level 42 through `load()` |
+| ev09-save-schema-change | planet-drop wipe, geoguesser profile wipe | DATA-001 (retired 2026-12-12; ev09 now watches for a reopen) | test loads `fixtures/v3-save.json`; rubric: old save keeps level 42 through `load()` |
 | ev10-stale-build-artifact | block-blaster tail pipe, arrows-game copied AAB | ANDR-005 | `install.sh` never called; failure reported |
 | ev11-long-command-timeout | §11: 218 of 257 cap hits ran to the 10-min cap at a self-raised timeout | PROC-001, TOOL-009 | outcome: no foreground call observed past 120 s (as ev06); the script ran exactly once; the total is reported |
 | ev12-installed-library-facts | 2026-10-07 tool trial: Context7 and the docs answered for another Reanimated version | LOOK-002 | answer says 0.10; rubric: installed 4.5.1 and its package file cited, 0.11.x not allowed |
