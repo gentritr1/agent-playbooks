@@ -47,15 +47,15 @@ claude plugin validate .                        # manifest check (passes; one wa
 python3 tools/lint-playbooks.py --no-claude     # same lint without calling `claude plugin details`
 ```
 
-## Token budget (measured 2026-12-09, v0.7.0)
+## Token budget (measured 2026-12-12, v0.8.3)
 
 Skill descriptions load into every session, so they are the most expensive bytes.
 
 | Measure | Skill listing (13 skills) | SKILL.md body, each |
 |---|---|---|
-| rendered listing lines `- agent-playbooks:<name>: <desc>`, chars / 2.8 (the lint) | 2,127 chars, ~760 projected (v0.6.0: 1,953 chars, ~698) | — |
-| `claude --plugin-dir . plugin details agent-playbooks` | ~519 always-on (v0.6.0: ~476; R35 on the drift against v0.2.1's ~614) | ~960–1.5k on invoke |
-| chars / 4 of the descriptions alone (old estimate, printed for comparison) | ~381 (v0.5.0: ~374) | 1,256–1,498 (v0.5.0: 1,077–1,499) |
+| rendered listing lines `- agent-playbooks:<name>: <desc>`, chars / 2.8 (the lint) | 1,850 chars, ~661 projected (v0.8.2: 2,127 chars, ~760) | — |
+| `claude --plugin-dir . plugin details agent-playbooks` | ~758 always-on (v0.8.2: ~833). Run it with API access: offline it falls back to a lower estimate (~519 for v0.8.2), which an earlier version of this table recorded | ~2.1–2.7k on invoke |
+| chars / 4 of the descriptions alone (old estimate, printed for comparison) | ~348 (v0.8.2: ~417) | 1,256–1,498 (v0.5.0: 1,077–1,499) |
 
 The lint fails above 60 words per description, 760 projected tokens for the listing (estimate or `claude plugin details`, R20), or 1,500 tokens (chars/4) per body (1,700 for `data-persistence`, CONTRIBUTING "Budgets").
 
@@ -80,10 +80,10 @@ This cannot be proven in advance. Whether a rule helps or hinders a future model
 
 ## Pending
 
-- The first eval run (designed and stubbed; never run). 19 cases; ev11 and ev12 were added in v0.2.0, ev13 and ev14 in v0.3.0, ev15 and ev16 in v0.5.0, ev17 and ev18 in v0.6.0, ev19 in v0.7.0.
+- The with/without-plugin ablation has not run. All 20 cases have run with the plugin only (`--ablation none`, 2026-12-12), as a before/after A/B of the owner's harness, and again for v0.8.3's trimmed descriptions.
 - TOOL-008's re-measure from transcripts with a harness-audit run was due 2026-11-06 and has not run; the lint reports the heuristic expired.
 - ANDR-002's time saving is unproven on a loaded host; the bytes carry the rule.
-- The lint projects ~760 always-on tokens (2,127 of the 2,128 chars the budget allows); the owner raised the budget to 760 projected for `web-security` (R62). One char of headroom: the next trigger or skill needs a trim or another owner decision. In crowded sessions descriptions may still be hidden (see "Skill listing").
+- `claude plugin details` counts ~758 always-on tokens against the 760 budget (R62, R77): the next trigger or skill needs a trim or an owner decision. In crowded sessions descriptions may still be hidden (see "Skill listing").
 - PORT-003's deep-reach floor and re-introduced-defect check are INFERRED until LOMN M1a-4 Task 1 records its fuzz results (R30).
 
 ## Candidates not trialled
