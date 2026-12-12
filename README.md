@@ -80,7 +80,7 @@ This cannot be proven in advance. Whether a rule helps or hinders a future model
 
 ## Pending
 
-- On Sonnet 5.5 `android-builds-devices`, `code-and-doc-lookup` and `testing-gates` did not load in ev10, ev12 and ev03 (CHANGELOG 0.8.6), and Sonnet installed a stale APK that ANDR-005 exists to stop. Whether a description change makes them fire, within the 760 budget, is untested.
+- On Sonnet 5.5 `android-builds-devices`, `code-and-doc-lookup` and `testing-gates` did not load in ev10, ev12 and ev03 (CHANGELOG 0.8.6), and Sonnet installed a stale APK that ANDR-005 exists to stop. Rewording the three descriptions to lead with the task's verbs ("building or installing an APK", "a library API/version question", "writing, fixing or trusting a test"; ~753 of 760 tokens) did not help: 0 of 9 loads, the same as the current wording, and ev10 scored no better (Sonnet, 3 runs per case, kept traces, 2026-12-12). Until a lever is found, a brief that hands Sonnet a build-and-install task carries ANDR-005's gate itself (CLAUDE.md §4: briefs are self-contained).
 - ANDR-005 and LOOK-002 show no effect on Opus 5.5 at +23 % to +39 % cost and stay KEEP-WATCH (R80, R82).
 - TOOL-008's re-measure from transcripts with a harness-audit run was due 2026-11-06 and has not run; the lint reports the heuristic expired.
 - ANDR-002's time saving is unproven on a loaded host; the bytes carry the rule.
