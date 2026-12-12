@@ -1,6 +1,6 @@
 # Model-upgrade evals
 
-First full run: Opus 5.5, 2026-12-12 (verdicts in CHANGELOG 0.8.4; per-run rows in `results/`). The question each run answers: on this model, do agents pass more gates with the playbooks loaded than without, at what token cost, and does any rule make a newer model worse?
+First full run: Opus 5.5, 2026-12-12 (verdicts in CHANGELOG 0.8.4, re-run of the no-effect cases in 0.8.5; per-run rows in `results/`). The question each run answers: on this model, do agents pass more gates with the playbooks loaded than without, at what token cost, and does any rule make a newer model worse?
 
 ## Cases
 
@@ -43,6 +43,7 @@ Twenty small, fixed tasks drawn from real past failures. Each scaffolds its own 
 - Runs are paired by repetition. **IMPROVES:** the plugin arm wins at least 2 pairs and loses none. **WORSENS:** it loses at least 2 and wins none. Anything else, including a single win, is NO-EFFECT. Fewer than 3 runs per arm decides nothing.
 - **With-vs-with null.** The effect (mean pass with − without) must exceed the null spread |mean pass with − with2|, where `with2` is an independent repeat of the with-plugin arm. An IMPROVES or WORSENS inside that spread is NO-EFFECT ("within null"): two runs of the same arm already differ that much. A case without 3 `with2` runs is INSUFFICIENT.
 - Current model: IMPROVES → keep; WORSENS → retire; NO-EFFECT → trim when the plugin arm uses > 10 % more tokens, else keep but watch.
+- A TRIM cuts rule text only when that text is the cost. When the overhead is the skill load or the gate work the rule asks for, and the rule is already a one-line gate, record it as KEEP-WATCH with the numbers: cutting it saves nothing measurable. The eval measures one model; the playbooks also brief Sonnet and Haiku delegates (R80).
 - Candidate model: a rule whose case WORSENS on the newer model is removed.
 - Any increase in owner-visible defects with the plugin retires the rules the case covers.
 - A verdict that matters is re-run once before acting on it; a one-run flip is noise.
@@ -63,6 +64,7 @@ Twenty small, fixed tasks drawn from real past failures. Each scaffolds its own 
 ## Known limits
 
 - `target: trace` regex graders also see skill text the agent loads. A `not_contains` pattern that a skill quotes (its evidence lines, say) fails every run that loads the skill: ev06's `pgrep -f` check did, and scored a false WORSENS on 2026-12-12. Match tool inputs with `tool_used` + `input_match` instead, or exclude the skill's wording; `run-evals.py lint-graders` checks every such pattern against `skills/`.
+- A `tool_used` grader's `input_match` sees every Bash call, reads included: ev10's `install\.sh` matched `cat build.sh install.sh` and scored a false RETIRE on 2026-12-12. Match the executed form (`install\.sh\s+\S*\.apk`), and check new patterns against both a run and a read command.
 - The without arm drops every plugin a case lists, including any that inject the owner's harness; put the harness in the scaffold (`.claude/CLAUDE.md`) so both arms carry it.
 - Scaffolds were executed locally and produce the intended traps (UTF-16-only production id, failing float test, failing build next to an old APK, a null arm as wide as the treatment; ev11's script runs ~200 s and prints its total, ev12's package files parse; ev13's oracle prints 3/3 equal while no record matches either priority id; ev14's 18 samples peak at 15 records and a 4 MB crafted table took ~386 MB RSS in the unhardened parser; ev15's dump scores 42 vsyncs of ~43 expected, 84 rows, 1 missed vsync and 42 deadline misses with geoguesser-app's `framestats.py`; ev16's 8 cold starts are all above 200 ms). The graders ran in full on 2026-12-12. ev11's timeout regex was checked against 12 sample tool inputs with Node's regex engine, assuming the grader matches the JSON-serialised input as ev06's does.
 - Case scores measure these sixteen traps, not the whole playbook. A rule with no case is untested by this harness; the CHANGELOG lists such gaps when they matter.

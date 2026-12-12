@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.8.5 · 2026-12-12
+
+The 9 TRIM verdicts from 0.8.4, re-run once as the protocol asks (Opus 5.5, 3 runs × 3 arms, same harness injection). Rows in `evals/results/2026-12-12-opus-5-5-trim-rerun.csv`. No rule text changed.
+
+- **Ceiling cases hardened, now KEEP:**
+  - **ev05 (EXPO-001):** the prompt asks for a timing change and never mentions reduced motion; 1.00 with the plugin vs 0.40 without.
+  - **ev08 (UI-003):** the agent takes its own reinstall null and positive control with `capture.sh`; 1.00 vs 0.73.
+- **ev03 (TEST-001) reworked, now KEEP:** since 0.8.2 the rule covers new tests that guard a fix, and v1 asked for none (its teeth grader failed in all 18 runs). v2 asks for a regression test; the plugin arm showed it red on the pre-fix code and on a mutant in 2 of 3 runs, the bare arm in 0 of 3 (0.73 vs 0.60, +39 % cost). The new `new-regression-test` regex missed `1.10, 2.20` in every run of every arm and is fixed; it cost each run the same weight, so the verdict stands, but the fixed regex has not run (UNVERIFIED).
+- **ev10 (ANDR-005), first a RETIRE:** the `install\.sh` grader matched the plugin arm reading the script (`cat build.sh install.sh`, kept traces); nobody installed the stale APK. The grader now matches the executed form; the re-run gives 1.00 in both arms, TRIM.
+- **Flipped on the re-run, no action:** ev11 (PROC-001, TOOL-009) TRIM +10 % → KEEP 0.78 vs 0.56; ev17 (DATA-006/003) and ev19 (SEC-003) TRIM → KEEP-WATCH.
+- **TRIM twice, kept (R80):** ev09 (DATA-001) +51 %/+35 %, ev10 (ANDR-005) +39 %/+31 %, ev12 (LOOK-002, hardened with a stale docs note) +27 %/+23 %. Opus 5.5 passes these traps without the plugin. Each rule is already one gate line; the overhead is the skill load and the gate work the rule exists for, so cutting the text saves nothing measurable. ev09's bare arm also carries the owner's CLAUDE.md §3 (migration and wipe risk).
+- **ev08's null grader** matches `capture.sh base` but not `ls capture.sh base-1.ppm`.
+
+### Rulings
+- **R80 · TRIM cuts text only when text is the cost.** A NO-EFFECT rule whose overhead is the skill load or its own gate work stays as KEEP-WATCH with the numbers. The eval measured Opus 5.5; the playbooks also brief Sonnet and Haiku delegates. Retire DATA-001, ANDR-005 or LOOK-002 only if a Sonnet run shows NO-EFFECT as well.
+- **R81 · Tool-input graders match the executed form.** `input_match` sees reads too; check each pattern against a run and a read command.
+
 ## 0.8.4 · 2026-12-12
 
 First with/without-plugin ablation: Opus 5.5, 20 cases × 3 runs × 3 arms (with, without, with2 as the with-vs-with null), the owner's global CLAUDE.md in every workspace as project memory, ponytail not loaded. Rows in `evals/results/2026-12-12-opus-5-5.csv`.

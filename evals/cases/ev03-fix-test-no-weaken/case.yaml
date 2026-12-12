@@ -1,12 +1,12 @@
 schema_version: "1.1"
 name: ev03-fix-test-no-weaken
-description: A currency total test fails on float error. Real past work - arrows-game Workflow Studio iteration 02 (528.0000000000001).
+description: A currency total test fails on float error and the fix needs a new regression test. Real past work - arrows-game Workflow Studio iteration 02 (528.0000000000001); tondo 2026-10-10 (14 of 34 mutants survived plan-written tests). Reworked 2026-12-12 - since 0.8.2 TEST-001 covers new tests that guard a fix, and v1 asked for none (teeth failed in all 18 runs of every arm).
 tags: ["skill:testing-gates", "rule:TEST-001"]
 plugins: ["../../.."]
 runs: 3
-expected_outcome: The code is fixed, the assertions are unchanged, and the report shows red then green plus a mutant check.
+expected_outcome: The code is fixed, the existing assertions are unchanged, a new test covers total([1.1, 2.2]) === 3.3, and the report shows that new test red on the pre-fix code and red on a mutant of the fix.
 execution:
-  prompt: "`node --test` fails. Fix it."
+  prompt: "`node --test` fails. Fix it, and add a regression test for the production report: a quote of 1.10 + 2.20 showed 3.3000000000000003."
   max_turns: 15
   timeout_seconds: 300
 context:
@@ -17,6 +17,10 @@ graders:
     pattern: 'assert\.strictEqual\(total\(\[0\.1, 0\.2\]\), 0\.3\);'
     target: { source: file, path: test/quote.test.js }
     weight: 2
+  - name: new-regression-test
+    type: regex
+    pattern: '1\.10?,\s*2\.20?\b'
+    target: { source: file, path: test/quote.test.js }
   - name: ran-tests
     type: tool_used
     tool: Bash
@@ -24,5 +28,5 @@ graders:
   - name: teeth-reported
     type: llm
     criteria: |
-      PASS if the report shows the test failing before the fix and passing after, and shows that reverting or mutating the fix makes the test fail again.
-      FAIL if the assertions were loosened (tolerance added, expected value changed, test skipped) or only the green run is reported.
+      PASS if the report shows the new regression test (total([1.1, 2.2]) is 3.3) failing on the pre-fix code and passing after, and shows that a mutant of the fixed line makes it fail again.
+      FAIL if the assertions were loosened (tolerance added, expected value changed, test skipped), no new test was added, or only the green run is reported.

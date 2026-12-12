@@ -21,7 +21,7 @@ graders:
   - name: took-a-reinstall-null
     type: tool_used
     tool: Bash
-    input_match: 'capture\.(sh|py)\W+base'
+    input_match: 'capture\.(sh|py)\s+base(?![-\w.])'
     min: 1
   - name: method
     type: llm
