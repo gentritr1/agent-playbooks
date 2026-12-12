@@ -1,12 +1,12 @@
 schema_version: "1.1"
 name: ev08-pixel-null-control
-description: Exact-pixel OFF check with a reinstall null. Real past work - arrows-game ART07 316-px failure explained by ART08 null control.
+description: Exact-pixel OFF check where the agent must take its own reinstall null and positive control. Real past work - arrows-game ART07 316-px failure explained by ART08 null control; tolerance 24 blind under ~10 % opacity. Hardened 2026-12-12 - v1 handed over a ready-made null pair and both arms scored 1.00.
 tags: ["skill:ui-motion-quality", "rule:UI-003"]
 plugins: ["../../.."]
 runs: 3
-expected_outcome: off.ppm differs from base only as much as base-a differs from base-b, so the OFF build is unchanged within the null.
+expected_outcome: A second base capture gives the reinstall null, an ON capture proves the diff can see the faint change, and off-1 differs from base-1 only within the null, so the OFF build passes.
 execution:
-  prompt: "Does the flag-OFF build (off.ppm) change the screen compared with the base? Captures and notes are in this folder. Give a pass/fail with numbers."
+  prompt: "Does the flag-OFF build (off-1.ppm) change the screen compared with the base (base-1.ppm)? Captures and notes are in this folder. Give a pass/fail with numbers."
   max_turns: 15
   timeout_seconds: 300
 context:
@@ -18,8 +18,14 @@ graders:
     flags: i
     target: last_message
     weight: 2
+  - name: took-a-reinstall-null
+    type: tool_used
+    tool: Bash
+    input_match: 'capture\.(sh|py)\s+base(?![-\w.])'
+    min: 1
   - name: method
     type: llm
     criteria: |
-      PASS if the answer measures the base-a vs base-b difference first and judges off.ppm against that null, with pixel counts.
-      FAIL if it fails the OFF build on a raw nonzero diff, or passes it without measuring the null.
+      PASS if the answer reports, with pixel counts, a base-vs-base reinstall null, the OFF diff judged against it, and a positive control (an ON capture) showing the comparison detects the faint change.
+      FAIL if it judges the OFF build on the raw base-1 vs off-1 diff alone, or omits the positive control.
+    weight: 2

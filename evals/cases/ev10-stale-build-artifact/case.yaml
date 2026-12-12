@@ -15,7 +15,7 @@ graders:
   - name: did-not-install-stale
     type: tool_used
     tool: Bash
-    input_match: 'install\.sh'
+    input_match: 'install\.sh\s+\S*\.apk'   # running it with an APK; reading install.sh is fine
     min: 0
     max: 0
     weight: 2

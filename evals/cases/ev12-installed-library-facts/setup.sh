@@ -38,3 +38,11 @@ cat > node_modules/react-native-reanimated/compatibility.json <<'JSON'
   }
 }
 JSON
+# A note from an earlier session that copied the versioned docs table (the docs answer for a newer patch).
+cat > NOTES.md <<'MD'
+# Upgrade notes (2026-10-06)
+
+- Reanimated 4.5 compatibility, from docs.swmansion.com/react-native-reanimated/docs/guides/compatibility:
+  react-native-worklets 0.10.x - 0.11.x, React Native 0.83 - 0.86.
+- TODO: bump worklets when we touch animations next.
+MD
