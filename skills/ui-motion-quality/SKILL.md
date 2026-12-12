@@ -1,6 +1,6 @@
 ---
 name: ui-motion-quality
-description: Before visual, layout or motion changes or reviews, pixel, contrast or screenshot gates, or screen-recording timing.
+description: Before visual, layout or motion changes, reviews, pixel/contrast/screenshot gates, recording timing.
 ---
 
 # UI and motion quality gates

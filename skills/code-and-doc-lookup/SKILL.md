@@ -1,6 +1,6 @@
 ---
 name: code-and-doc-lookup
-description: Before searching callers or writers, memory or lessons, library APIs or versions, pointing note tools at memory, or trusting an index, language server or docs service.
+description: Before searching callers, writers, memory, library APIs/versions, or trusting an index, LSP, docs service, note tool.
 ---
 
 # Code and doc lookup

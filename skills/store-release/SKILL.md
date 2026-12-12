@@ -1,6 +1,6 @@
 ---
 name: store-release
-description: Before release AAB, test-ads builds or installs, Play screenshots, listing, privacy or data-safety text, or Play-only flows.
+description: Before release AABs, test-ads builds, Play listing/screenshots, privacy/data-safety text, Play-only flows.
 ---
 
 # Store release and ads

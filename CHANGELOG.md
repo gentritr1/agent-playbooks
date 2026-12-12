@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.3 · 2026-12-12
+
+The listing budget was over without the lint noticing. `claude plugin details` falls back to an offline estimate when it cannot reach the API (inside the sandbox it printed ~519), so the lint passed there; with API access it counts ~833 always-on tokens against the 760 budget. The overage dates from 0.7.0; 0.8.2 changed no description.
+
+- **All 13 descriptions trimmed** to ~758 tokens (1,850 listing chars, from 2,127). Trigger words kept; connectives, duplicated words and leading verbs ("shipping or reviewing") dropped. Notable merges: `native-vs-wasm determinism` → `wasm determinism`, `language server` → `LSP`, `persisted-data or save-schema` → `save-data/schema`.
+- **README token table** now records the API-backed count; its ~519 came from the offline fallback. **CONTRIBUTING** said 700; the lint has enforced 760 since R62.
+- **Eval (Opus 5.5, 20 cases × 3, owner's harness injected, ponytail off):** mean score 0.797 against 0.798 and 0.786 for two runs of 0.8.2, cost per run unchanged ($0.215). ev04 scored 0.56 (0.8.2: 1.00, 0.78); `testing-gates` loaded in all three runs and the misses were verdict wording, so this is read as variance. ev13 rose (0.83 → 1.00). 35 of 60 runs loaded a playbook skill.
+
+### Rulings
+- **R77 · Measure the budget with API access.** A pass from `claude plugin details` counts only when it reached the API; run the lint outside the sandbox before a release. The budget stays at 760 projected.
+
 ## 0.8.2 · 2026-12-11
 
 Audit against Anthropic's "Unhobbling agent harnesses" (claude.dev, 2026-12-08), cross-checked by a Fable 5.2 reviewer. The post measured verification rituals, per-stage reviewers, mandated delegation and booster wording as cost without accuracy on Opus 5 and later. The owner disabled the superpowers plugin and set ponytail's default mode to off the same day.

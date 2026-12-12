@@ -1,6 +1,6 @@
 ---
 name: data-persistence
-description: Before persisted-data or save-schema changes, migrations, Neon/Postgres URLs, timeouts or pooling, health checks or monitoring, or DB cost estimates.
+description: Before save-data/schema changes, migrations, Neon/Postgres URLs, timeouts, pooling, health checks, monitoring, DB costs.
 ---
 
 # Data and persistence (Neon / Postgres and client saves)

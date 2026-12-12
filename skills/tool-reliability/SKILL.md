@@ -1,6 +1,6 @@
 ---
 name: tool-reliability
-description: Before shell file edits, zsh quoting or find, worktree commands, repeated failed calls, timeouts, parked subagents, host-load claims.
+description: Before shell file edits, zsh quoting, find, worktrees, repeated failures, timeouts, parked subagents, host-load claims.
 ---
 
 # Tool reliability

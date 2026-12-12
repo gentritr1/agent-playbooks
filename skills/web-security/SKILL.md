@@ -1,6 +1,6 @@
 ---
 name: web-security
-description: Before shipping or reviewing web app sign-in, rate limits, tenancy, user-URL fetches, CSP, webhooks or one-time codes, or a security finding.
+description: Before web sign-in, rate limits, tenancy, user-URL fetches, CSP, webhooks, one-time codes, security findings.
 ---
 
 # Web app security
