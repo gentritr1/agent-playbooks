@@ -62,7 +62,7 @@ From the 2026-11-22 audits of KiwiiMenu, LeakScan and trade-bot. A finding is a 
 - **Source:** SEC-006
 
 ## Gates before you report done
-Each finding reproduced on prod (001); two reviewers' findings listed (002); one bucket per /64, quota untouched by failures (003); cross-tenant calls fail (004); range table and redirect test (005); clean report-only bake (006). One-time codes, webhooks and secrets: the checklist in [audits](evidence/audits.md).
+Each finding reproduced on prod (001); two reviewers' findings listed (002); one bucket per /64, quota untouched by failures (003); cross-tenant calls fail (004); range table and redirect test (005); clean report-only bake (006). Codes, webhooks, secrets, SQL, deps, origin, backups, servers: checklist in [audits](evidence/audits.md).
 
 ## Not covered / defer to
 Webhook signatures: `paddle:paddle-webhooks`. Caching: `vercel-cost-cache`. Monitoring: `data-persistence` (DATA-006).
