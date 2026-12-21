@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.10 · 2026-12-22
+
+- **SEC-007 (new): uploaded files never run as a page on our origin.** KiwiiMenu accepted a scripted SVG, and the site-wide CSP replaced the image route's `sandbox` policy; the route's unit test passed throughout. Reproduced in a browser, fixed in QR-Lab #113.
+- **web-security checklist: 18 common app holes.** Adds the ones the skill did not name: endpoint inventory, XSS, CORS, remote code execution, prompt injection, AI and CI permissions, mass assignment, input validation, storage buckets, sessions, privilege escalation and auth bypass.
+- **Two known classes fired again, evidence added:** an uncapped email sender outside the shared budget (QR-Lab #112) and a quadratic regex on scanned HTML (LeakScan #134).
+
 ## 0.8.9 · 2026-12-21
 
 - **web-security checklist: the self-hosted item is now ten ordered steps.** From a VPS setup list the owner forwarded: 2FA on Tailscale, a non-root sudo user, root login off, automatic security updates, encrypted off-box backups and post-quantum versions. Added: prove both ways in before closing ports.
