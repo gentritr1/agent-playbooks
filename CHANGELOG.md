@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.9 · 2026-12-21
+
+- **web-security checklist: the self-hosted item is now ten ordered steps.** From a VPS setup list the owner forwarded: 2FA on Tailscale, a non-root sudo user, root login off, automatic security updates, encrypted off-box backups and post-quantum versions. Added: prove both ways in before closing ports.
+- **Corrected:** 0.8.7 and 0.8.8 never said that Tailscale SSH leaves the normal sshd running, or that Tailnet Lock and device approval exclude each other (Tailscale docs, read 2026-12-21). Still unmeasured: no project runs a server.
+
 ## 0.8.8 · 2026-12-21
 
 - **web-security checklist: tips 0.8.7 left out.** A second, tip-by-tip pass over the same community advice adds secret storage out of reach of AI agents, secret rotation, break-glass access, login and activity alerts, and unmaintained packages. Backups now ask for a schedule, a copy outside the provider's account and a missed-run alert. The self-hosted block gains the provider firewall, Cloudflare-only ingress, an outside probe of Docker's published ports, nginx/Apache cleanup and a daily host CVE scan.
