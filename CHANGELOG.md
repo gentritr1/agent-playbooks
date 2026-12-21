@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.7 · 2026-12-21
+
+- **web-security checklist: server-hardening advice added, unmeasured.** Community advice the owner forwarded, translated to our Vercel / Cloudflare Workers / Neon stack in `web-security/evidence/audits.md`: parameterized SQL, lockfile or image scans (syft + grype) before public deploys, origin lockdown behind Cloudflare, HSTS, dead config, restore-tested backups (Neon branch restore, pgBackRest), and a self-hosted-box block (firewall, Docker binds, non-root, SSH keys only, Tailscale ACLs and tailnet lock, patch window, restarting services that still run a deleted binary after an upgrade). No new SEC rule: none of it has fired in a project. One that catches something gets a numbered rule with its evidence. The SKILL.md gates line now names these topics; the description is unchanged.
+
 ## 0.8.6 · 2026-12-12
 
 Sonnet 5.5 run of the cases behind R80 (ev03, ev09, ev10, ev12; 3 runs × 3 arms, the owner's CLAUDE.md injected), plus ev03 v2 on Opus 5.5 with its fixed regex. Rows in `evals/results/2026-12-12-sonnet-5-5.csv` and `…-opus-5-5-ev03-v2.csv`. Skill loads were read from kept traces (2 runs per case).

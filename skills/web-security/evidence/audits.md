@@ -1,6 +1,6 @@
 # Security audits: reproduction, reviewers, tenancy
 
-**Source:** QR-Lab project memory `security-13-holes-check-2026-11-22.md` (lines 35-57 ARTEX runs, 48-57 tenancy, 69-74 Opus audit, 104-130 dual-model audit and fact-check), 2026-11-22; owner's global CLAUDE.md §14 (2026-11-22); LeakScan (SlopRemover repo) PR #125 merge `c01d443`.
+**Source:** QR-Lab project memory `security-13-holes-check-2026-11-22.md` (lines 35-57 ARTEX runs, 48-57 tenancy, 69-74 Opus audit, 104-130 dual-model audit and fact-check), 2026-11-22; owner's global CLAUDE.md §14 (2026-11-22); LeakScan (SlopRemover repo) PR #125 merge `c01d443`; community server-hardening advice the owner forwarded on 2026-12-21 (the last checklist block, none of it measured in our projects).
 
 ## ARTEX on local targets (KiwiiMenu, 2026-11-22)
 - Run 1 (target `next dev`): one finding, `/__nextjs_source-map` source disclosure. False for prod: the route returns 404 there (dev-only Next feature).
@@ -23,3 +23,13 @@
 - Webhooks: verify the signature in constant time before parsing JSON, within the provider's timestamp tolerance (the owner's note gives Paddle's SDK default as 5 s and Stripe's as 300 s; neither was re-read from source here), idempotent, and re-scope plan grants under a row lock.
 - One-time and backup codes: consume atomically (a row lock or a `RETURNING`-confirmed update). LeakScan's race was fixed with an atomic jsonb consume (#125). A single-connection test database proves the WHERE guard, not the lock.
 - Untrusted parsing: linear parsers, length caps, no backtracking regex on attacker HTML; keep PDF, archive and XML libraries patched (`pip-audit` / OSV) and sandboxed.
+
+## Hardening checklist from community advice (2026-12-21; UNVERIFIED here)
+Our apps run on Vercel, Cloudflare Workers and Neon, so these are translated to that stack. None has fired in a project yet; one that catches something becomes a numbered rule with its evidence.
+- SQL: every query is parameterized. Gate: no string-built SQL in the repo (template or `+` concatenation into a query, `sql.raw` or `unsafe` with a variable); each exception names why its input is not user-controlled.
+- Dependencies: scan the lockfile at deploy time (`npm audit --omit=dev` or `osv-scanner`) and block on high or critical; for a container image, run syft for the SBOM and grype on the final image just before a public deploy.
+- Origin lockdown: when Cloudflare (WAF, Turnstile, rate limits) sits in front, the raw origin (`*.vercel.app`, `*.workers.dev`, preview URLs) must not serve the app, or every edge control is bypassed. Gate: a request to the raw origin URL is blocked or redirected; previews sit behind deployment protection.
+- HTTPS: port 80 only redirects; HSTS is set on the production domain. Gate: `curl -sI` on prod shows `Strict-Transport-Security`.
+- Dead config: remove unused rewrites, routes, headers and env vars from `vercel.json` / `wrangler.toml` and the platform dashboard; delete an old key's env var when it is rotated.
+- Backups: a backup counts only after a restore was tested. On Neon, restore to a branch from a point in time and compare row counts and the newest timestamp with prod; record the date. Self-managed Postgres: pgBackRest (optionally restic offsite) with the same restore drill.
+- Self-hosted boxes only (no project runs one yet): host firewall (nftables via UFW or firewalld) with only 80/443 open, or none behind a tunnel; databases, Redis and admin ports never bound to a public address or `0.0.0.0`, Docker ports published on `127.0.0.1`; containers run non-root; SSH key-only with password auth fully off, keys with a passphrase, SSH and admin behind Tailscale with ACLs and tailnet lock where useful; daily upgrade checks and a weekly patch window. After an unattended upgrade, a running service can keep the deleted old binary until restarted: check with `needrestart`, or for processes mapping `(deleted)` files, and restart them.
