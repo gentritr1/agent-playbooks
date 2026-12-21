@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.8 · 2026-12-21
+
+- **web-security checklist: tips 0.8.7 left out.** A second, tip-by-tip pass over the same community advice adds secret storage out of reach of AI agents, secret rotation, break-glass access, login and activity alerts, and unmaintained packages. Backups now ask for a schedule, a copy outside the provider's account and a missed-run alert. The self-hosted block gains the provider firewall, Cloudflare-only ingress, an outside probe of Docker's published ports, nginx/Apache cleanup and a daily host CVE scan.
+- **Corrected:** 0.8.7 treated container images as something we do not ship; LeakScan's scanner is one, so image scans apply. On both production apps the HTTPS gate passed and the raw origins returned 404; preview protection was not tested. Still no new SEC rule.
+
 ## 0.8.7 · 2026-12-21
 
 - **web-security checklist: server-hardening advice added, unmeasured.** Community advice the owner forwarded, translated to our Vercel / Cloudflare Workers / Neon stack in `web-security/evidence/audits.md`: parameterized SQL, lockfile or image scans (syft + grype) before public deploys, origin lockdown behind Cloudflare, HSTS, dead config, restore-tested backups (Neon branch restore, pgBackRest), and a self-hosted-box block (firewall, Docker binds, non-root, SSH keys only, Tailscale ACLs and tailnet lock, patch window, restarting services that still run a deleted binary after an upgrade). No new SEC rule: none of it has fired in a project. One that catches something gets a numbered rule with its evidence. The SKILL.md gates line now names these topics; the description is unchanged.
