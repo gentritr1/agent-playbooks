@@ -22,7 +22,27 @@
 - Secrets and tokens: at least 32 chars, constant-time compare, never logged, scan git history; decide fail-open or fail-closed per secret, and alert loudly on fail-open.
 - Webhooks: verify the signature in constant time before parsing JSON, within the provider's timestamp tolerance (the owner's note gives Paddle's SDK default as 5 s and Stripe's as 300 s; neither was re-read from source here), idempotent, and re-scope plan grants under a row lock.
 - One-time and backup codes: consume atomically (a row lock or a `RETURNING`-confirmed update). LeakScan's race was fixed with an atomic jsonb consume (#125). A single-connection test database proves the WHERE guard, not the lock.
-- Untrusted parsing: linear parsers, length caps, no backtracking regex on attacker HTML; keep PDF, archive and XML libraries patched (`pip-audit` / OSV) and sandboxed.
+- Untrusted parsing: linear parsers, length caps, no backtracking regex on attacker HTML (caught twice in LeakScan: #125, and #134, where a second regex over an already matched value took 9 s on 128 KiB); time each parser on hostile input at the largest size it accepts; keep PDF, archive and XML libraries patched (`pip-audit` / OSV) and sandboxed.
+
+## Uploaded SVG ran as our page (KiwiiMenu, 2026-12-22)
+- Uploads accepted any `data:image/*`; the browser converts pictures to PNG or JPEG, but a direct call to the server action skips that and could store an SVG with a script.
+- The image route set a `sandbox` CSP for this. The site-wide CSP in `next.config` `headers()` replaced it: on OpenNext 1.21.0 config headers win over a route's own, and the last matching config rule wins.
+- In the real Cloudflare build run locally, the stored SVG opened in a browser ran its script on the app's origin. The existing test called the route handler directly, saw the right header and passed.
+- Fixed in QR-Lab #113 (merge `90623fe`): an allow-list of bitmap types, plus a last config rule that gives the image path its own policy. In the rebuilt app the script did not run, the origin was opaque, and the file still loaded in an `<img>`. Production sent the new policy on that path after the deploy.
+
+## App-level checklist: 18 common holes (2026-12-22)
+From a list the owner forwarded. One read-only review per app of KiwiiMenu and LeakScan, by one model family, so "clean" below is weaker than SEC-002 asks for. SQL, CSRF, webhooks, secrets and tenancy are covered above and in SEC-004; SSRF in SEC-005; uploads in SEC-007.
+- Endpoint inventory, first: list every route handler, server action and socket with its guard (session, signature, bearer, or public on purpose). Gate: the list is in the report, and nothing on it lacks a guard or a reason.
+- XSS: no raw HTML from users; escape `<` in JSON-LD; user links are `http(s)` only. CSP is the second layer, not the fix.
+- CORS: send no `Access-Control-*` header unless another origin needs one; never echo the request's Origin together with credentials. Gate: a request with a hostile Origin gets none back. Passed on both production apps, 2026-12-21.
+- Remote code execution: no `eval`; child processes through `execFile` with an argument array, never a shell string; no native deserialization of user data.
+- Prompt injection: text from users, scanned pages or files is data to the model. Its output never sets a status, severity, price or permission, and links in it are filtered.
+- AI and CI permissions: the model gets no tool it does not need; CI tokens are read-only with no production secrets on pull requests; irreversible actions wait for a person.
+- Mass assignment and input validation: a schema at every entry point that drops unknown keys and caps length, count and range. Owner, role, plan and price never come from the client.
+- Storage buckets: no public listing or public dev URL, unguessable keys, writes only through the session. Gate: check the bucket's public-access setting in the dashboard; code cannot show it.
+- Sessions: at least 128 random bits, stored hashed, `HttpOnly`, `Secure` and `SameSite`; every session ends on a password change or reset.
+- Privilege escalation: roles are set only on the server, and each admin page and each admin action checks the role itself.
+- Auth bypass: development and test switches do nothing in production, and a missing secret closes the route instead of opening it.
 
 ## Hardening checklist from community advice (2026-12-21; UNVERIFIED here)
 Our apps run on Vercel, Cloudflare Workers and Containers, and Neon, so these are translated to that stack. An item that catches a real problem becomes a numbered rule with its evidence. Run on 2026-12-21 against KiwiiMenu and LeakScan production: the HTTPS gate passed and the raw production origins returned 404 on both; preview protection was not tested.

@@ -7,3 +7,4 @@
 - `'unsafe-inline'` in `script-src` does not stop injected inline script; it only keeps external scripts out.
 - A static-first Next/OpenNext app cannot stamp a per-request nonce into prerendered HTML: allow-list third parties, or use Next's experimental hash CSP (owner note, §14).
 - Also: `frame-ancestors`, HSTS with `includeSubDomains` (preload is slow to undo), HTTP to HTTPS redirect.
+- A site-wide CSP in framework config can replace a stricter one a route sets for itself (KiwiiMenu's image route, 2026-12-22, SEC-007). Read the final header from the built app or production, not from the handler.
