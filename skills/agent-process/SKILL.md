@@ -10,7 +10,7 @@ How the work is run, measured across ~93 helper runs and several projects. The o
 ### PROC-001 · No foreground call outlives the harness default
 - **Rule:** No foreground call outlives the harness default; longer work runs detached (background or Monitor), and every wait ends on failure and a deadline, not only success.
 - **Kind:** invariant — why: blocked turns and orphaned loops cost hours and load the host for days.
-- **Evidence:** 34 projects (§11): 218 of 257 cap hits ran ≥ 590 s at a self-raised `timeout`; waits 39.0 h, long commands 22.4 h; a background loop ran 13 h; arrows-game `pgrep -f` loops ~42 h → [waits](evidence/waits.md)
+- **Evidence:** 34 projects: 218 of 257 cap hits ran ≥ 590 s at a self-raised `timeout`; waits 39.0 h, long commands 22.4 h; a background loop ran 13 h; arrows-game `pgrep -f` loops ~42 h → [waits](evidence/waits.md)
 - **Confidence:** VERIFIED
 - **Gate:** no foreground `timeout` above 120000 unless the call description justifies it (a defect otherwise); no foreground poll over 30 s; every wait also matches failure (`kill -0 $PID`, FAILED)
 - **Valid while:** Claude Code Bash tool with a 2-min default and a 10-min cap · `claude-code@2.1` · last_validated: 2026-10-07

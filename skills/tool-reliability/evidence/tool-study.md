@@ -2,7 +2,7 @@
 
 **Source:** `~/.claude/process-metrics/reports/tool-reliability-2026-10-07.md` and `.json` (harness-audit 1.3, generated 2026-10-07 03:32). Window 2026-06-24..2026-10-07, 34 project keys, 1,474 transcripts after removing forked-session copies.
 
-**Also:** `~/.claude/CLAUDE.md` §11 "Tool use, measured" (owner rule, adversarially reviewed 2026-10-07). §11 is the authority for kinds and numbers. 218 of 257 (cap hits at a self-raised timeout) is §11's; the claim that a chained call does several units of work is [inferred] and unmeasured.
+**Also:** `~/.claude/CLAUDE.md` §11 "Tool use, measured" as it stood on 2026-10-07 (owner rule, adversarially reviewed). That section is no longer in the file, whose §11 now covers monitoring; "§11" below means the 2026-10-07 text, and this extract holds its numbers. 218 of 257 (cap hits at a self-raised timeout) is §11's; the claim that a chained call does several units of work is [inferred] and unmeasured.
 
 Tags as in the study: **measured** = computed from transcripts; **inferred** = reasoning on the data, untested; **association** = correlation only. Hours lost = failed call time + the agent's reaction gap (capped at 10 min): an estimate, not a counterfactual.
 
@@ -45,7 +45,7 @@ Failure rate 2.9 / 2.5 / 2.9 / 2.6 % at 1 / 2 / 3 / 4+ concurrently active proje
 
 ## §11 numbers used by the rules
 - **Cap hits (PROC-001, TOOL-009):** 218 of 257 foreground-wait cap hits ran to the 10-min cap (≥ 590 s on a 120 s default, because the agent raised its own `timeout`); 202 of 261 long-command timeouts were moved to the background and kept running. Of 269 non-wait timeouts, 8 were later followed by a passing identical rerun; the number of reruns itself is not measured.
-- **Retries (TOOL-008):** 41 identical-retry loops, 3.7–10 h; 21 eventually succeeded, so a hard stop after 2 failures would also cut successes. §11 replaced the study's stop rule with "state what changed". Re-measure with a harness-audit run on 2026-11-06, not from hook data: the hook logs decisions, not outcomes.
+- **Retries (TOOL-008):** 41 identical-retry loops, 3.7–10 h; 21 eventually succeeded, so a hard stop after 2 failures would also cut successes. §11 replaced the study's stop rule with "state what changed". Re-measured 2026-12-23 (harness-audit 1.5, 114,191 calls, 2026-11-16..12-23, same definition): 21 loops, 20 ended in success, 0.27 h tool to 0.96 h span. TOOL-008 retired on it.
 - **Compound commands (TOOL-007):** 3.8 % vs 2.0 % per call (OR 2.07) [measured]; a chained call does several units of work, so splitting is unlikely to lower total failures [inferred; work per call not measured]. The guard's 298 rejections in worktree agents are the real cost: 248 compound, 132 mutating, 71 `cd` (futurisma-race 199).
 - **Subagents (TOOL-006):** 134 parked (median 15 min, p90 107 min, one 9.7 days). §11 makes the hand-back and the coordinator's end-of-turn check invariants.
 - **Conditions (TOOL-005):** failure rate flat at 2.5–2.9 %, fs-read latency up 13×; §11 asks for loadavg at brief time because transcripts do not carry it.
@@ -56,7 +56,7 @@ Failure rate 2.9 / 2.5 / 2.9 / 2.6 % at 1 / 2 / 3 / 4+ concurrently active proje
 
 ## Dropped by §11 (see `retired/`)
 - "One simple command per call" in its general form (old TOOL-003); only the worktree fact remains (TOOL-007).
-- A hard stop after 2 identical failures (old TOOL-004); replaced by TOOL-008.
+- A hard stop after 2 identical failures (old TOOL-004); replaced by TOOL-008, itself retired 2026-12-23.
 - Dispatch hygiene: 3 re-dispatches, all one project on one day (TOOL-904).
 - The skill-usefulness table's recommendations: associations, outcome known for 1 invocation (TOOL-905).
 

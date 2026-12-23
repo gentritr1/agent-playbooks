@@ -183,3 +183,11 @@ Source for all four: `~/.claude/CLAUDE.md` §11 "Tool use, measured" (adversaria
 - **Evidence:** `evals/results/2026-12-12-*.csv`; the incidents stay in `skills/data-persistence/evidence/persistence.md` (planet-drop twice, geoguesser, lucky-shelf).
 - **Replaced by:** `~/.claude/CLAUDE.md` §3, now with the gate: a fixture saved by the previous release loads through the real load path.
 - **Reopen only if:** a session or delegate without that CLAUDE.md line edits persisted data, ev09 fails without the plugin on a supported model, or a save is wiped again; open a new id.
+
+## TOOL-008 · A repeated identical call says what changed
+**Retired id:** TOOL-008
+- **Retired:** 2026-12-23 (0.8.11)
+- **Reason:** its gate ("no identical failed call runs a third time") would mostly stop retries that work. Same tool and definition as October: 21 loops of 3+ identical calls in 114,191 calls (2026-11-16..12-23), 20 of them ended in success, 0.27 h tool time to 0.96 h span. October had 41 loops, 21 successes, 3.7–10.0 h.
+- **Evidence:** `~/.claude/process-metrics/reports/tool-reliability-2026-12-23.md`; extract in `skills/tool-reliability/evidence/tool-study.md`.
+- **Not claimed:** why the loops fell; the model and the harness both changed between the two windows.
+- **Reopen only if:** a harness-audit window shows retry loops above 3 h, or fewer than half ending in success; open a new id.

@@ -5,7 +5,7 @@ description: Before Vercel deploys, env changes, vercel.json, Cache-Control, sta
 
 # Vercel cost and caching
 
-Vercel bills bandwidth, edge requests (a CDN HIT still counts), function invocations and duration, and image transformations; only a request the browser never makes is free. We have measured request counts, headers and latency on our sites, but no billing data: cost claims below are inferred.
+Vercel bills bandwidth, edge requests (a CDN HIT still counts), function invocations and duration, and image transformations; only a request the browser never makes is free. We have measured request counts, headers, latency and one usage page, never a bill before and after a fix: cost claims below are inferred.
 
 ### VERC-001 · Hashed assets are immutable; HTML revalidates
 - **Rule:** Serve content-hashed files with `public, max-age=31536000, immutable`, never change a file's bytes under the same name, and serve HTML with `max-age=0, must-revalidate`; to let the edge answer HTML, add `Vercel-CDN-Cache-Control: max-age=31536000` (stripped before the browser, purged by a deploy), and `stale-while-revalidate` where staleness is tolerable.
@@ -36,20 +36,20 @@ Vercel bills bandwidth, edge requests (a CDN HIT still counts), function invocat
 
 ### VERC-004 · A route that could be a file should be a file
 - **Rule:** Make a page static or cached unless its response depends on the request, and check the build marks it so.
-- **Kind:** heuristic — goal: fewer function invocations and lower latency per visit; override: stronger case evidence, stated in the report; expires: 2026-12-08
-- **Evidence:** apollonia-events 2026-09-09: a route reading `searchParams` with an uncached Neon query rendered on every request, ~345 ms (298–704, n=5) vs ~209 ms prerendered → [functions](evidence/functions.md)
+- **Kind:** heuristic — goal: fewer function invocations and lower latency per visit; override: stronger case evidence, stated in the report; expires: 2027-03-23
+- **Evidence:** apollonia-events: a route rendered per request took ~345 ms vs ~209 ms prerendered (2026-09-09), 303 vs 225 ms on 2026-12-23 → [functions](evidence/functions.md)
 - **Confidence:** VERIFIED — latency measured from one location; invocation cost inferred
 - **Gate:** the build output marks the route static or ISR, and a repeat request shows `x-vercel-cache: HIT`
-- **Valid while:** `ctx:vercel` `ctx:web` · Next.js App Router · last_validated: 2026-09-09
+- **Valid while:** `ctx:vercel` `ctx:web` · Next.js App Router · last_validated: 2026-12-23
 - **Source:** VERC-004
 
 ### VERC-005 · Name the bill axis and requests per visit before optimising
-- **Rule:** State which billed axis a change targets and the expected requests per visit before and after, then count them.
-- **Kind:** heuristic — goal: optimise the axis that actually costs money; override: stronger case evidence, stated in the report; expires: 2026-11-21
-- **Evidence:** morse-code-trainer 2026-08-23: server-log request counts cold 27 / reload 1 were the measurable proxy; no project has metered billing data → [functions](evidence/functions.md)
-- **Confidence:** INFERRED — no Vercel usage or billing export was ever measured
-- **Gate:** the report gives requests per visit before and after from logs or a browser trace with cache enabled
-- **Valid while:** `ctx:vercel` · last_validated: 2026-08-23
+- **Rule:** State which billed axis a change targets and the expected requests or bytes per visit before and after, then count them.
+- **Kind:** heuristic — goal: optimise the axis that actually costs money; override: stronger case evidence, stated in the report; expires: 2027-03-10
+- **Evidence:** manga-reader 2026-12-10: usage showed 25.84 GB origin transfer in 4 days (limit 10 GB a month), repeats already HIT: the axis was bytes, not requests → [functions](evidence/functions.md)
+- **Confidence:** INFERRED — one usage page named the axis; no bill before and after a fix
+- **Gate:** the report gives requests or bytes per visit before and after from logs or a browser trace with cache enabled
+- **Valid while:** `ctx:vercel` · last_validated: 2026-12-10
 - **Source:** VERC-005
 
 ### VERC-006 · A changed variable or credential is a deploy

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.11 · 2026-12-23
+
+- **TOOL-008 retired** (repeat of an identical call). The re-measure due 2026-11-06 ran on 2026-12-23: 21 loops in 114,191 calls, 20 ended in success, under 1 h in total, against 41 loops, 21 successes and 3.7–10.0 h in October. The gate would now stop mostly retries that work. `tool-reliability` drops "repeated failures" from its description.
+- **VERC-004 re-validated:** apollonia-events measured again, 303 ms per-request (n=5) vs 225 ms prerendered (n=10), same cache headers as in September. Expires 2027-03-23.
+- **VERC-005 re-validated with the first usage reading:** manga-reader's origin transfer passed its monthly limit while repeats were already CDN HITs, so the axis was bytes; the rule and gate now say "requests or bytes". Still INFERRED: no bill before and after a fix. Expires 2027-03-10.
+- **References to CLAUDE.md §11 corrected.** That section now covers monitoring; `tool-reliability` and `agent-process` point at the dated study instead, and the browser pointer goes to §0.
+
 ## 0.8.10 · 2026-12-22
 
 - **SEC-007 (new): uploaded files never run as a page on our origin.** KiwiiMenu accepted a scripted SVG, and the site-wide CSP replaced the image route's `sandbox` policy; the route's unit test passed throughout. Reproduced in a browser, fixed in QR-Lab #113.
