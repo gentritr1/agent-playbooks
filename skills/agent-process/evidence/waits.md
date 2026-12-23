@@ -15,7 +15,7 @@
 - The §9 prose rule shows no detectable improvement in pooled data (association): foreground waits hitting the cap were 0.28 % of Bash calls before it and 0.39 % after; arrows-game 0.94 % → 0.48 %, geoguesser flat, 2-day window.
 
 ## §11 (owner rule, adversarially reviewed 2026-10-07)
-**Source:** `~/.claude/CLAUDE.md` §11 "Tool use, measured".
+**Source:** `~/.claude/CLAUDE.md` §11 "Tool use, measured" as it stood on 2026-10-07; the section is no longer in the file, whose §11 now covers monitoring.
 - The Bash default is 120 s. 218 of 257 foreground-wait cap hits ran ≥ 590 s because the agent raised its own `timeout`; a foreground `timeout` above 120000 is a defect to justify in the call description.
 - Every wait terminates on failure and on a deadline, not only on success: one background `until` loop ran 13 h.
 - A cap hit is blocked time, not a dead command (TOOL-009): 218 of 257 foreground-wait cap hits ran to the 10-min cap; 202 of 261 long-command timeouts were moved to the background and kept running.

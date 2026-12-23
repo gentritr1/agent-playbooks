@@ -1,11 +1,11 @@
 ---
 name: tool-reliability
-description: Before shell file edits, zsh quoting, find, worktrees, repeated failures, timeouts, parked subagents, host-load claims.
+description: Before shell file edits, zsh quoting, find, worktrees, timeouts, parked subagents, host-load claims.
 ---
 
 # Tool reliability
 
-Synced with `~/.claude/CLAUDE.md` §11 (135k calls, 34 projects); kinds and numbers are §11's. Waits: PROC-001.
+Measured on 135k calls in 34 projects (2026-10-07); the numbers are in the [study](evidence/tool-study.md). Waits: PROC-001.
 
 ### TOOL-001 · File work goes through Read, Edit and Write
 - **Rule:** Read, edit and create files with the Read, Edit and Write tools; keep the shell for pipelines, aggregates and scripts.
@@ -34,15 +34,6 @@ Synced with `~/.claude/CLAUDE.md` §11 (135k calls, 34 projects); kinds and numb
 - **Valid while:** Claude Code worktree guard · `claude-code@2.1` · last_validated: 2026-10-07
 - **Source:** TOOL-007
 
-### TOOL-008 · A repeated identical call says what changed
-- **Rule:** Before repeating an identical call, state what changed since it failed (time, input, environment); if nothing did, change the input.
-- **Kind:** heuristic — goal: no blind retry loops without cutting retries that succeed; override: stronger case evidence, stated in the report; expires: 2026-11-06
-- **Evidence:** 41 identical-retry loops cost 3.7–10 h; 21 ended in success, so a hard stop would cut successes too → [study](evidence/tool-study.md)
-- **Confidence:** INFERRED — the effect is untested; re-measure from transcripts with a harness-audit run (due 2026-11-06)
-- **Gate:** no identical failed call runs a third time
-- **Valid while:** any tool · last_validated: 2026-10-07
-- **Source:** TOOL-008
-
 ### TOOL-009 · A cap hit is blocked time, not a dead command
 - **Rule:** After a timeout, read the moved command's background output; never rerun it.
 - **Kind:** fact — the harness moves a capped command to the background, where it keeps running.
@@ -65,13 +56,13 @@ Synced with `~/.claude/CLAUDE.md` §11 (135k calls, 34 projects); kinds and numb
 - **Rule:** A blocked subagent hands back a partial report and stops; a coordinator answers or stops every live subagent before ending its turn.
 - **Kind:** invariant — why: parked agents hold wall-clock and work for hours or days, unread.
 - **Evidence:** 134 agents parked, median 15 min, p90 107 min, one 9.7 days → [study](evidence/tool-study.md)
-- **Confidence:** VERIFIED — parking measured; hand-back effect untested (§11 policy)
+- **Confidence:** VERIFIED — parking measured; hand-back effect untested (owner policy, CLAUDE.md §4)
 - **Gate:** every brief carries the hand-back line; no live subagent is unanswered at turn end
 - **Valid while:** subagent dispatch · last_validated: 2026-10-07
 - **Source:** TOOL-006
 
 ## Gates before you report done
-File tools (001); no zsh or `bfs` errors (002); no guard rejection (007); no third identical failure (008); timeouts read, not rerun (009); conditions cite a rerun (005); no parked agent (006).
+File tools (001); no zsh or `bfs` errors (002); no guard rejection (007); timeouts read, not rerun (009); conditions cite a rerun (005); no parked agent (006).
 
 ## Not covered / defer to
-Waits: PROC-001. Browser pane, permission denials, script-on-one-input: §11 notes in [study](evidence/tool-study.md); browser: `anthropic-skills:built-in-browser`.
+Waits: PROC-001. Browser pane, permission denials, script-on-one-input: notes in the [study](evidence/tool-study.md). Which browser: CLAUDE.md §0.
